@@ -36,6 +36,7 @@ public class EscenarioController : MonoBehaviour
     [Header("Lo de la pausa")]
     [SerializeField] public Canvas canvasPausa;
     [SerializeField] public Image panelPausa;
+    [SerializeField] public TMP_Text textoPausa;
     [SerializeField] public Button botonReanudar;
     [SerializeField] public TMP_Text textoBotonReanudar;
     [SerializeField] public Button botonSalirAlMenu;
@@ -45,6 +46,10 @@ public class EscenarioController : MonoBehaviour
     private bool panelPausaAbierto;
 
     [Header("Configuracion")] //solo es para el volumen, podes o mutear todo o dejarlo todo alto xd
+    [SerializeField] public Canvas canvasConfiguracion;
+    [SerializeField] public Image panelConfiguracion;
+    [SerializeField] public TMP_Text ttituloConfiguracion;
+    [SerializeField] public Button botonSalirAMenuPausa;
     [SerializeField] public Button botonVolumenJuego;//no tiene texto, solo icono
     [SerializeField] public Button botonVolumenMusica;//no tiene texto, solo icono
     public bool volumenMusicaActivado;
@@ -96,10 +101,30 @@ public class EscenarioController : MonoBehaviour
         }
     }
 
+    public Canvas BuscarCanvasPorSiAcasoSonNulos(string tag)
+    {
+        var escenariosCanvas = GetComponentsInChildren<Canvas>();
+
+        foreach (Canvas i in escenariosCanvas)
+        {
+            if(i.CompareTag(tag) == true)
+            {
+                return i;
+            }
+        }
+
+        return null;
+    }
+
     //lo del menu principal
     public void ActivarMenuPrincipal()
     {
-        DesactivarCanvas("Menu Principal");
+        DesactivarCanvas("Menu Principal");       
+
+        if(canvasMenuPrincipal == null)
+        {
+            canvasMenuPrincipal = BuscarCanvasPorSiAcasoSonNulos("Menu Principal");
+        } 
 
         if (canvasMenuPrincipal == null)
         {
@@ -171,6 +196,11 @@ public class EscenarioController : MonoBehaviour
         bool verificarCanvasPausa;
         bool verificarPanelPausa;
 
+        if(canvasPausa == null)
+        {
+            canvasPausa = BuscarCanvasPorSiAcasoSonNulos("Menu Pausa");
+        }
+
         if (canvasPausa == null)
         {
             verificarCanvasPausa = TryGetComponent<Canvas>(out Canvas sa);
@@ -222,6 +252,53 @@ public class EscenarioController : MonoBehaviour
     //lo de la configuracion
     public void ActivarMenuConfiguracion()
     {
-        
+        if(canvasConfiguracion == null)
+        {
+            BuscarCanvasPorSiAcasoSonNulos("Menu Configuracion");
+        }
+
+        if (canvasConfiguracion == null)
+        {
+            Debug.LogError($"{name} no tiene asignado su canvas para la configuracion");
+            return;
+        }
+
+
+    }
+
+    private void SetearBotonesConfiguracion()
+    {
+        if (botonVolumenJuego == null || botonVolumenMusica == null || botonSalirAMenuPausa == null)
+        {
+            Debug.LogError($"{name} no tiene asignados los botones de la configuracion (salir o volumen)");
+            return;
+        }
+
+        botonVolumenJuego.onClick.RemoveAllListeners();
+        botonVolumenMusica.onClick.RemoveAllListeners();
+        botonSalirAMenuPausa.onClick.RemoveAllListeners();
+
+        botonVolumenJuego.onClick.AddListener(() =>
+        {
+            //logica del volumen
+            if (volumenJuegoActivado == true)
+            {
+                //tipo si esta activado entonces volumen será 0 ahora y asi
+            }
+        });
+
+        botonVolumenMusica.onClick.AddListener(() =>
+        {
+            //lo mismo que en el volumenJuego
+            if (volumenMusicaActivado == true)
+            {
+
+            }
+        });
+
+        botonSalirAMenuPausa.onClick.AddListener(() =>
+        {
+            CambiarEstado(Estados.Pausa);
+        });
     }
 }
