@@ -14,6 +14,7 @@ public enum Estados
 public class EscenarioController : MonoBehaviour
 {
     public SemaforoController semaforoController;
+    public GameObject Escenario;
     public Estados estadoActual;
 
 
@@ -51,6 +52,7 @@ public class EscenarioController : MonoBehaviour
 
     private void Start()
     {
+        Escenario = gameObject;
         estadoActual = Estados.MenuPrincipal;
 
         VerificarCanvasYImage();
@@ -67,12 +69,38 @@ public class EscenarioController : MonoBehaviour
                 estadoActual = Estados.MenuPrincipal;
                 ActivarMenuPrincipal();
                 break;
+            case Estados.Jugando:
+                estadoActual = Estados.Jugando;
+                break;
+            case Estados.Pausa:
+                estadoActual = Estados.Pausa;
+                ActivarMenuPausa();
+                break;
+            case Estados.Configuracion:
+                estadoActual = Estados.Configuracion;
+                ActivarMenuConfiguracion();
+                break;
+        }
+    }
+
+    public void DesactivarCanvas(string tag)
+    {
+        var escenariosCanvas = GetComponentsInChildren<Canvas>();
+
+        foreach (Canvas i in escenariosCanvas)
+        {
+            if (i.CompareTag(tag) == false)
+            {
+                i.enabled = false;
+            }
         }
     }
 
     //lo del menu principal
     public void ActivarMenuPrincipal()
     {
+        DesactivarCanvas("Menu Principal");
+
         if (canvasMenuPrincipal == null)
         {
             Debug.LogError($"{name} no tiene asignado un canvas para el Menú Principal");
@@ -87,7 +115,7 @@ public class EscenarioController : MonoBehaviour
     {
         TituloMenuPrincipal.text = "Luz Roja, Luz Verde";
 
-
+        SetearBotonesMenuPrincipal();
     }
 
     private void SetearBotonesMenuPrincipal()
@@ -104,6 +132,7 @@ public class EscenarioController : MonoBehaviour
             canvasMenuPrincipal.enabled = false;
             CambiarEstado(Estados.Jugando);
         });
+        textoBotonJugar.text = "Jugar";
 
         botonConfiguracion.onClick.RemoveAllListeners();
         botonConfiguracion.onClick.AddListener(() =>
@@ -111,19 +140,32 @@ public class EscenarioController : MonoBehaviour
             //aqui no se borra el menu porque la configuracion no ocupara toda la pantalla
             CambiarEstado(Estados.Configuracion);
         });
+        textoBotonConfiguracion.text = "Configuración";
+
+        botonSalir.onClick.RemoveAllListeners();
+        botonSalir.onClick.AddListener(() =>
+        {
+            Application.Quit();
+
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#endif
+        });
+        textoBotonSalir.text = "Salir";
     }
 
     //lo de la pausa
-    public void AbrirPanelPausa()
+    public void ActivarMenuPausa()
     {
+        DesactivarCanvas("Menu Pausa");
+
         if (VerificarCanvasYImage() == false) return;
 
         if (panelPausaAbierto == true) return;
 
         canvasPausa.enabled = true;
-        panelPausaAbierto = true;
+        SetearBotonesPausa();
     }
-
     private bool VerificarCanvasYImage()
     {
         bool verificarCanvasPausa;
@@ -158,23 +200,28 @@ public class EscenarioController : MonoBehaviour
         botonSalirAlMenu.onClick.RemoveAllListeners();
         botonConfiguracionPausa.onClick.RemoveAllListeners();
 
-        botonReanudar.onClick.AddListener(ReanudarJuego);
-        botonSalirAlMenu.onClick.AddListener(SalirAlMenu);
-        botonConfiguracionPausa.onClick.AddListener(AbrirConfiguracion);
+        botonReanudar.onClick.AddListener(() =>
+        {
+            CambiarEstado(Estados.Jugando);
+        });
+        textoBotonReanudar.text = "Volver al Juego";//alch no se si suena mejor eso o reanudar que dificil tomar decisiones creativas solo
+
+        botonSalirAlMenu.onClick.AddListener(() =>
+        {
+            CambiarEstado(Estados.MenuPrincipal);
+        });
+        textoBotonSalirAlMenu.text = "Salir";
+
+        botonConfiguracionPausa.onClick.AddListener(() =>
+        {
+            CambiarEstado(Estados.Configuracion);
+        });
+
     }
 
-    private void ReanudarJuego()
+    //lo de la configuracion
+    public void ActivarMenuConfiguracion()
     {
-
-    }
-
-    private void AbrirConfiguracion()
-    {
-
-    }
-
-    private void SalirAlMenu()
-    {
-
+        
     }
 }
