@@ -8,7 +8,7 @@ TagManager:
   - Menu Configuracion
   - Menu Principal
   - Menu Pausa
-  - Barra Progreso
+  - Menu Muerte
   layers:
   - Default
   - TransparentFX

@@ -5,9 +5,10 @@ using TMPro;
 public class EscenarioJuego : MonoBehaviour
 {
     private GameObject objetoPadre;
+    [SerializeField] public GameObject jugadorObject;
     [SerializeField] public Player jugadorScript;
 
-    public Vector2 posRespawn;
+    [SerializeField] public Vector2 posRespawn;
     public Vector2 posJugador;
 
 
@@ -21,6 +22,17 @@ public class EscenarioJuego : MonoBehaviour
 
     private void Start()
     {
+        if(jugadorObject == null)
+        {
+            jugadorObject = GameObject.FindGameObjectWithTag("Player");    
+        }
+
+        if(jugadorObject == null)
+        {
+            Debug.LogError($"No detecta el gameObject del jugador en {name}");
+            return;
+        }
+
         if (jugadorScript == null)
         {
             jugadorScript = BuscarJugadorScript();
@@ -73,6 +85,8 @@ public class EscenarioJuego : MonoBehaviour
 
         return playerScript;
     }
+    
+    //para revivir
 
     //lo del panel muerte
     public void SetearBotones()
@@ -85,5 +99,17 @@ public class EscenarioJuego : MonoBehaviour
 
         botonRestart.onClick.RemoveAllListeners();
         botonSalirAMenuPrincipal.onClick.RemoveAllListeners();
+
+        botonRestart.onClick.AddListener(() =>
+        {
+            
+        });
+
+        botonSalirAMenuPrincipal.onClick.AddListener(() =>
+        {
+            
+        });
     }
+
+
 }
