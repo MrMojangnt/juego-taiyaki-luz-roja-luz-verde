@@ -129,7 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 142636782}
   - component: {fileID: 142636784}
-  - component: {fileID: 142636783}
+  - component: {fileID: 142636786}
   - component: {fileID: 142636785}
   m_Layer: 0
   m_Name: Player
@@ -154,21 +154,6 @@ Transform:
   - {fileID: 934605486}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &142636783
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 142636781}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af4ae6e57b51b0f12b7d136ea76bea55, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Movimiento
-  jugadorScript: {fileID: 142636784}
-  direccion: {x: 0, y: 0}
-  rb: {fileID: 142636785}
 --- !u!114 &142636784
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -211,6 +196,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &142636786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 142636781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9447905fea1bb3f689b35655e491eb0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Movimiento
+  jugadorScript: {fileID: 142636784}
+  direccion: {x: 0, y: 0}
+  rb: {fileID: 142636785}
 --- !u!1001 &511530394
 PrefabInstance:
   m_ObjectHideFlags: 0

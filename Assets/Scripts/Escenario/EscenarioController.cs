@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 using TMPro;
+
 
 public enum Estados
 {
@@ -57,6 +59,8 @@ public class EscenarioController : MonoBehaviour
     public bool volumenJuegoActivado;
     [SerializeField] public AudioSource audioJuego;
     [SerializeField] public AudioSource audioMusica;
+    //como soy boludo y no quiero validar mas, esto para hacer que al presionar escape lleve a un estado distinto
+    public bool EsLaConfiguracionDelMenuPrincipal;
 
     private void Start()
     {
@@ -80,8 +84,40 @@ public class EscenarioController : MonoBehaviour
             return;
         }
 
+        CambiarVolumenJuego();
+        CambiarVolumenMusica();
+
         estadoActual = Estados.MenuPrincipal;
         CambiarEstado(estadoActual);
+
+    }
+
+    private void Update()
+    {
+        var teclado = Keyboard.current;
+
+        if (teclado == null)
+        {
+            Debug.LogError("LOL NO DETECTA ERROR ESCENARIO CONTROLLER");
+            return;
+        }
+
+        if (teclado.escapeKey.isPressed == false) return;
+
+        if (teclado.escapeKey.isPressed == true && estadoActual == Estados.Jugando)
+        {
+            CambiarEstado(Estados.Pausa);
+        }
+
+        if (teclado.escapeKey.isPressed == true && estadoActual == Estados.Configuracion && EsLaConfiguracionDelMenuPrincipal == true)
+        {
+            CambiarEstado(Estados.MenuPrincipal);
+        }
+
+        if (teclado.escapeKey.isPressed == true && estadoActual == Estados.Configuracion && EsLaConfiguracionDelMenuPrincipal == false)
+        {
+            CambiarEstado(Estados.MenuPrincipal);
+        }
 
     }
 
@@ -183,6 +219,7 @@ public class EscenarioController : MonoBehaviour
         botonConfiguracion.onClick.AddListener(() =>
         {
             //aqui no se borra el menu porque la configuracion no ocupara toda la pantalla
+            EsLaConfiguracionDelMenuPrincipal = true;
             CambiarEstado(Estados.Configuracion);
         });
         textoBotonConfiguracion.text = "Configuración";
@@ -206,7 +243,10 @@ public class EscenarioController : MonoBehaviour
 
         if (panelPausaAbierto == true) return;
 
-        DesactivarCanvas(canvasPausa);
+        if(canvasConfiguracion != null && canvasConfiguracion.enabled == true)
+        {
+            canvasConfiguracion.enabled = false;
+        }
 
         canvasPausa.enabled = true;
         SetearBotonesPausa();
@@ -258,14 +298,17 @@ public class EscenarioController : MonoBehaviour
 
         botonSalirAlMenu.onClick.AddListener(() =>
         {
+            panelPausaAbierto = false;
             CambiarEstado(Estados.MenuPrincipal);
         });
         textoBotonSalirAlMenu.text = "Salir";
 
         botonConfiguracionPausa.onClick.AddListener(() =>
         {
+            EsLaConfiguracionDelMenuPrincipal = false;
             CambiarEstado(Estados.Configuracion);
         });
+        textoBotonConfiguracion.text = "Configuracion";
 
     }
 
@@ -302,24 +345,51 @@ public class EscenarioController : MonoBehaviour
         botonVolumenJuego.onClick.AddListener(() =>
         {
             //logica del volumen
-            if (volumenJuegoActivado == true)
-            {
-                //tipo si esta activado entonces volumen será 0 ahora y asi
-            }
+            CambiarVolumenJuego();
         });
 
         botonVolumenMusica.onClick.AddListener(() =>
         {
             //lo mismo que en el volumenJuego
-            if (volumenMusicaActivado == true)
-            {
-
-            }
+            CambiarVolumenMusica();
         });
 
         botonSalirAMenuPausa.onClick.AddListener(() =>
         {
             CambiarEstado(Estados.Pausa);
         });
+    }
+
+    private void CambiarVolumenJuego()
+    {
+        if (audioJuego == null) return;
+
+        if (volumenJuegoActivado == true)
+        {
+            volumenJuegoActivado = false;
+            audioJuego.mute = true;
+        }
+        else
+        {
+            volumenJuegoActivado = true;
+            audioJuego.mute = false;
+        }
+
+    }
+
+    private void CambiarVolumenMusica()
+    {
+        if (audioMusica == null) return;
+
+        if (volumenMusicaActivado == true)
+        {
+            volumenMusicaActivado = false;
+            audioMusica.mute = true;
+        }
+        else
+        {
+            volumenMusicaActivado = true;
+            audioMusica.mute = false;
+        }
     }
 }
