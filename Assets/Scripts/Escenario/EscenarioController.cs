@@ -21,9 +21,8 @@ public class EscenarioController : MonoBehaviour
     public Canvas[] escenariosCanvas;
 
 
-    [Header("Lo del jugador")]
-    [SerializeField] Player jugadorScript;
-    //ya se me olvidó porque era necesario XD
+    [Header("Juego")]
+    [SerializeField] EscenarioJuego escenarioJuego;
 
     [Header("Menu Principal")]
     [SerializeField] public Canvas canvasMenuPrincipal;
@@ -102,21 +101,21 @@ public class EscenarioController : MonoBehaviour
             return;
         }
 
-        if (teclado.escapeKey.isPressed == false) return;
+        if (teclado.escapeKey.wasPressedThisFrame == false) return;
 
-        if (teclado.escapeKey.isPressed == true && estadoActual == Estados.Jugando)
+        if (teclado.escapeKey.wasPressedThisFrame == true && estadoActual == Estados.Jugando)
         {
             CambiarEstado(Estados.Pausa);
         }
 
-        if (teclado.escapeKey.isPressed == true && estadoActual == Estados.Configuracion && EsLaConfiguracionDelMenuPrincipal == true)
+        if (teclado.escapeKey.wasPressedThisFrame == true && estadoActual == Estados.Configuracion && EsLaConfiguracionDelMenuPrincipal == true)
         {
             CambiarEstado(Estados.MenuPrincipal);
         }
 
-        if (teclado.escapeKey.isPressed == true && estadoActual == Estados.Configuracion && EsLaConfiguracionDelMenuPrincipal == false)
+        if (teclado.escapeKey.wasPressedThisFrame == true && estadoActual == Estados.Configuracion && EsLaConfiguracionDelMenuPrincipal == false)
         {
-            CambiarEstado(Estados.MenuPrincipal);
+            CambiarEstado(Estados.Pausa);
         }
 
     }
@@ -308,7 +307,7 @@ public class EscenarioController : MonoBehaviour
             EsLaConfiguracionDelMenuPrincipal = false;
             CambiarEstado(Estados.Configuracion);
         });
-        textoBotonConfiguracion.text = "Configuracion";
+        textoBotonConfiguracionPausa.text = "Configuracion";
 
     }
 
