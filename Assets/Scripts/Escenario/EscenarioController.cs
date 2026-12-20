@@ -155,28 +155,13 @@ public class EscenarioController : MonoBehaviour
 
     }
 
-    public Canvas BuscarCanvasPorSiAcasoSonNulos(string tag)
-    {
-        var escenariosCanvas = GetComponentsInChildren<Canvas>();
-
-        foreach (Canvas i in escenariosCanvas)
-        {
-            if (i.CompareTag(tag) == true)
-            {
-                return i;
-            }
-        }
-
-        return null;
-    }
-
     //lo del menu principal
     public void ActivarMenuPrincipal()
     {
 
         if (canvasMenuPrincipal == null)
         {
-            canvasMenuPrincipal = BuscarCanvasPorSiAcasoSonNulos("Menu Principal");
+            canvasMenuPrincipal = MyUtilities.BuscarCanvasPorSiAcasoSonNulos("Menu Principal", gameObject);
         }
 
         if (canvasMenuPrincipal == null)
@@ -237,23 +222,24 @@ public class EscenarioController : MonoBehaviour
     //lo de la pausa
     public void ActivarMenuPausa()
     {
-        if(canvasPausa == null)
+        if (canvasPausa == null)
         {
-            canvasPausa = BuscarCanvasPorSiAcasoSonNulos("Menu Pausa");
+            canvasPausa = MyUtilities.BuscarCanvasPorSiAcasoSonNulos("Menu Pausa", gameObject);
         }
 
-        if(canvasPausa == null)
+        if (canvasPausa == null)
         {
             Debug.LogError($"No hay canvas asignado para la pausa en {name}");
         }
 
         if (panelPausaAbierto == true) return;
 
-        if(canvasConfiguracion != null && canvasConfiguracion.enabled == true)
+        if (canvasConfiguracion != null && canvasConfiguracion.enabled == true)
         {
             canvasConfiguracion.enabled = false;
         }
 
+        panelPausaAbierto = true;
         canvasPausa.enabled = true;
         SetearBotonesPausa();
     }
@@ -297,7 +283,7 @@ public class EscenarioController : MonoBehaviour
     {
         if (canvasConfiguracion == null)
         {
-            canvasConfiguracion = BuscarCanvasPorSiAcasoSonNulos("Menu Configuracion");
+            canvasConfiguracion = MyUtilities.BuscarCanvasPorSiAcasoSonNulos("Menu Configuracion", gameObject);
         }
 
         if (canvasConfiguracion == null)

@@ -1,15 +1,23 @@
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 
 public class EscenarioJuego : MonoBehaviour
 {
+    private GameObject objetoPadre;
     [SerializeField] public Player jugadorScript;
 
     public Vector2 posRespawn;
     public Vector2 posJugador;
 
 
-    [Header("Panel Muerte")]
+    [Header("Menu Muerte")]
     public bool PanelMuerteAbierto;
+    [SerializeField] public Canvas canvasMenuMuerte;
+    [SerializeField] public Image panelMuerte;
+    [SerializeField] public TMP_Text TituloPanelMuerte;
+    [SerializeField] public Button botonRestart;//sera un icono de flecha sin txto
+    [SerializeField] public Button botonSalirAMenuPrincipal;//sera una casita sin texto
 
     private void Start()
     {
@@ -17,11 +25,30 @@ public class EscenarioJuego : MonoBehaviour
         {
             jugadorScript = BuscarJugadorScript();
         }
+
+        if (jugadorScript == null)
+        {
+            Debug.LogError($"{name} no tiene asignado el script del jugador");
+            return;
+        }
+
+        objetoPadre = transform.root.gameObject;
+
+        if (objetoPadre == null)
+        {
+            Debug.LogError($"{name} no está en la jerarquia del escenario. Ponelo ahi, respetá la jerarquia");
+            return;
+        }
+
+        if (canvasMenuMuerte == null)
+        {
+            MyUtilities.BuscarCanvasPorSiAcasoSonNulos("Menu Muerte", objetoPadre);
+        }
     }
 
     private void Update()
     {
-        if(PanelMuerteAbierto == false)
+        if (PanelMuerteAbierto == false)
         {
             //algo para abrir eso
             PanelMuerteAbierto = true;
@@ -32,7 +59,7 @@ public class EscenarioJuego : MonoBehaviour
     {
         var playerObject = GameObject.FindGameObjectWithTag("Player");
 
-        if(playerObject == null)
+        if (playerObject == null)
         {
             Debug.LogWarning("No hay un gameobject con el Tag \"Player\" o tal vez no hay jugador xd");
         }
@@ -45,5 +72,18 @@ public class EscenarioJuego : MonoBehaviour
         }
 
         return playerScript;
+    }
+
+    //lo del panel muerte
+    public void SetearBotones()
+    {
+        if (botonRestart == null || botonSalirAMenuPrincipal == null)
+        {
+            Debug.LogError("LOS BOTONES DEL PANEL MUERTE NO PUEDEN SER NULOS");
+            return;
+        }
+
+        botonRestart.onClick.RemoveAllListeners();
+        botonSalirAMenuPrincipal.onClick.RemoveAllListeners();
     }
 }

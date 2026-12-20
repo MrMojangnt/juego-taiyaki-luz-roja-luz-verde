@@ -23,11 +23,11 @@ public class Movimiento : MonoBehaviour
             return;
         }
 
-        if(rb == null) rb = GetComponent<Rigidbody2D>();
+        if (rb == null) rb = GetComponent<Rigidbody2D>();
 
-        if(rb == null) rb = GetComponentInChildren<Rigidbody2D>();
+        if (rb == null) rb = GetComponentInChildren<Rigidbody2D>();
 
-        if(rb == null) rb = GetComponentInParent<Rigidbody2D>();
+        if (rb == null) rb = GetComponentInParent<Rigidbody2D>();
 
 
     }
@@ -41,7 +41,7 @@ public class Movimiento : MonoBehaviour
     {
         if (rb == null) return;
 
-        if(Time.timeScale <= 0f)
+        if (Time.timeScale <= 0f)
         {
             rb.linearVelocity = Vector2.zero;
             return;
@@ -70,7 +70,7 @@ public class Movimiento : MonoBehaviour
         if (teclado.leftArrowKey.isPressed || teclado.aKey.isPressed) movX -= valorDeMovimiento;
         if (teclado.rightArrowKey.isPressed || teclado.dKey.isPressed) movX += valorDeMovimiento;
         if (teclado.downArrowKey.isPressed || teclado.sKey.isPressed) movY -= valorDeMovimiento;
-        if(teclado.upArrowKey.isPressed || teclado.wKey.isPressed) movY += valorDeMovimiento;
+        if (teclado.upArrowKey.isPressed || teclado.wKey.isPressed) movY += valorDeMovimiento;
 
         direccion = new Vector2(movX, movY).normalized;
 
