@@ -30,6 +30,6 @@ public class Player : MonoBehaviour
     {
         velocidad = 0f;
         isAlive = false;
-        gameObject.SetActive(true);
+        gameObject.SetActive(false);
     }
 }
