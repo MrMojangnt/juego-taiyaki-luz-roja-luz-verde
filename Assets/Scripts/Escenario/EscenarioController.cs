@@ -16,6 +16,7 @@ public class EscenarioController : MonoBehaviour
     public SemaforoController semaforoController;
     public GameObject Escenario;
     public Estados estadoActual;
+    public Canvas[] escenariosCanvas;
 
 
     [Header("Lo del jugador")]
@@ -54,15 +55,34 @@ public class EscenarioController : MonoBehaviour
     [SerializeField] public Button botonVolumenMusica;//no tiene texto, solo icono
     public bool volumenMusicaActivado;
     public bool volumenJuegoActivado;
+    [SerializeField] public AudioSource audioJuego;
+    [SerializeField] public AudioSource audioMusica;
 
     private void Start()
     {
         Escenario = gameObject;
+        escenariosCanvas = GetComponentsInChildren<Canvas>();
+
+        if (escenariosCanvas.Length < 4)
+        {
+            Debug.LogError($"Faltan los otros escenariosen {name}");
+        }
+
+        if (audioJuego == null)
+        {
+            Debug.LogError($"{name} no tiene asignado el AudioSource audioJuego");
+            return;
+        }
+
+        if (audioMusica == null)
+        {
+            Debug.LogError($"{name} no tiene asignado el AudioSource audioMusica");
+            return;
+        }
+
         estadoActual = Estados.MenuPrincipal;
+        CambiarEstado(estadoActual);
 
-        VerificarCanvasYImage();
-
-        canvasPausa.enabled = false;
     }
 
     //para controlar los estados de escena
@@ -88,17 +108,17 @@ public class EscenarioController : MonoBehaviour
         }
     }
 
-    public void DesactivarCanvas(string tag)
+    public void DesactivarCanvas(Canvas canvaNombre)
     {
-        var escenariosCanvas = GetComponentsInChildren<Canvas>();
-
-        foreach (Canvas i in escenariosCanvas)
+        if (escenariosCanvas.Length >= 4)
         {
-            if (i.CompareTag(tag) == false)
-            {
-                i.enabled = false;
-            }
+            canvasMenuPrincipal.enabled = false;
+            canvasPausa.enabled = false;
+            canvasConfiguracion.enabled = false;
         }
+
+        canvaNombre.enabled = true;
+
     }
 
     public Canvas BuscarCanvasPorSiAcasoSonNulos(string tag)
@@ -107,7 +127,7 @@ public class EscenarioController : MonoBehaviour
 
         foreach (Canvas i in escenariosCanvas)
         {
-            if(i.CompareTag(tag) == true)
+            if (i.CompareTag(tag) == true)
             {
                 return i;
             }
@@ -119,12 +139,11 @@ public class EscenarioController : MonoBehaviour
     //lo del menu principal
     public void ActivarMenuPrincipal()
     {
-        DesactivarCanvas("Menu Principal");       
 
-        if(canvasMenuPrincipal == null)
+        if (canvasMenuPrincipal == null)
         {
             canvasMenuPrincipal = BuscarCanvasPorSiAcasoSonNulos("Menu Principal");
-        } 
+        }
 
         if (canvasMenuPrincipal == null)
         {
@@ -132,7 +151,8 @@ public class EscenarioController : MonoBehaviour
             return;
         }
 
-        canvasMenuPrincipal.enabled = true;
+        DesactivarCanvas(canvasMenuPrincipal);
+
         SetearElementosMenuPrincipal();
     }
 
@@ -182,11 +202,11 @@ public class EscenarioController : MonoBehaviour
     //lo de la pausa
     public void ActivarMenuPausa()
     {
-        DesactivarCanvas("Menu Pausa");
-
         if (VerificarCanvasYImage() == false) return;
 
         if (panelPausaAbierto == true) return;
+
+        DesactivarCanvas(canvasPausa);
 
         canvasPausa.enabled = true;
         SetearBotonesPausa();
@@ -196,7 +216,7 @@ public class EscenarioController : MonoBehaviour
         bool verificarCanvasPausa;
         bool verificarPanelPausa;
 
-        if(canvasPausa == null)
+        if (canvasPausa == null)
         {
             canvasPausa = BuscarCanvasPorSiAcasoSonNulos("Menu Pausa");
         }
@@ -220,7 +240,7 @@ public class EscenarioController : MonoBehaviour
 
     private void SetearBotonesPausa()
     {
-        if (botonSalir == null || botonReanudar == null || botonConfiguracion == null)
+        if (botonSalirAlMenu == null || botonReanudar == null || botonConfiguracionPausa == null)
         {
             Debug.LogError($"Falta asignar un botón en {name}");
             return;
@@ -252,9 +272,9 @@ public class EscenarioController : MonoBehaviour
     //lo de la configuracion
     public void ActivarMenuConfiguracion()
     {
-        if(canvasConfiguracion == null)
+        if (canvasConfiguracion == null)
         {
-            BuscarCanvasPorSiAcasoSonNulos("Menu Configuracion");
+            canvasConfiguracion = BuscarCanvasPorSiAcasoSonNulos("Menu Configuracion");
         }
 
         if (canvasConfiguracion == null)
@@ -263,7 +283,8 @@ public class EscenarioController : MonoBehaviour
             return;
         }
 
-
+        canvasConfiguracion.enabled = true;
+        SetearBotonesConfiguracion();
     }
 
     private void SetearBotonesConfiguracion()
