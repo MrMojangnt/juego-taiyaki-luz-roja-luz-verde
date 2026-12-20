@@ -4,6 +4,13 @@ public class EscenarioJuego : MonoBehaviour
 {
     [SerializeField] public Player jugadorScript;
 
+    public Vector2 posRespawn;
+    public Vector2 posJugador;
+
+
+    [Header("Panel Muerte")]
+    public bool PanelMuerteAbierto;
+
     private void Start()
     {
         if (jugadorScript == null)
@@ -12,9 +19,23 @@ public class EscenarioJuego : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if(PanelMuerteAbierto == false)
+        {
+            //algo para abrir eso
+            PanelMuerteAbierto = true;
+        }
+    }
+
     public Player BuscarJugadorScript()
     {
         var playerObject = GameObject.FindGameObjectWithTag("Player");
+
+        if(playerObject == null)
+        {
+            Debug.LogWarning("No hay un gameobject con el Tag \"Player\" o tal vez no hay jugador xd");
+        }
 
         var playerScript = playerObject.GetComponent<Player>();
 

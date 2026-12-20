@@ -6,6 +6,9 @@ public class Player : MonoBehaviour
     public int vidaActual;
     public const int vidaMaxima = 3;
 
+    [SerializeField] public Transform jugadorVisual;
+    public bool isAlive;//alch las variables en ingles suenan mejor
+
     public bool ModoInvertido = false; //es para despues para que por cierto item se le inviertan los controles
     
     public float velocidad;
@@ -13,5 +16,20 @@ public class Player : MonoBehaviour
     private void Start()
     {
         velocidad = 5f;
+    }
+    
+    private void Update()
+    {
+        if(vidaActual == 0)
+        {
+            Morir();
+        }
+    }
+
+    public void Morir()
+    {
+        velocidad = 0f;
+        isAlive = false;
+        gameObject.SetActive(true);
     }
 }

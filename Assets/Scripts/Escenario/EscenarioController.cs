@@ -7,7 +7,6 @@ using TMPro;
 public enum Estados
 {
     MenuPrincipal,
-    BarraProgreso,
     Jugando,
     Pausa,
     Configuracion
@@ -238,7 +237,15 @@ public class EscenarioController : MonoBehaviour
     //lo de la pausa
     public void ActivarMenuPausa()
     {
-        if (VerificarCanvasYImage() == false) return;
+        if(canvasPausa == null)
+        {
+            canvasPausa = BuscarCanvasPorSiAcasoSonNulos("Menu Pausa");
+        }
+
+        if(canvasPausa == null)
+        {
+            Debug.LogError($"No hay canvas asignado para la pausa en {name}");
+        }
 
         if (panelPausaAbierto == true) return;
 
@@ -249,32 +256,6 @@ public class EscenarioController : MonoBehaviour
 
         canvasPausa.enabled = true;
         SetearBotonesPausa();
-    }
-    private bool VerificarCanvasYImage()
-    {
-        bool verificarCanvasPausa;
-        bool verificarPanelPausa;
-
-        if (canvasPausa == null)
-        {
-            canvasPausa = BuscarCanvasPorSiAcasoSonNulos("Menu Pausa");
-        }
-
-        if (canvasPausa == null)
-        {
-            verificarCanvasPausa = TryGetComponent<Canvas>(out Canvas sa);
-            Debug.LogError($"No hay Canvas asignado para la pausa en {name}");
-            if (verificarCanvasPausa == false) return false;
-        }
-
-        if (panelPausa == null)
-        {
-            verificarPanelPausa = TryGetComponent<Image>(out Image sa);
-            Debug.LogError($"No hay Image asignado para la pause en {name}");
-            if (verificarPanelPausa == false) return false;
-        }
-
-        return true;
     }
 
     private void SetearBotonesPausa()
