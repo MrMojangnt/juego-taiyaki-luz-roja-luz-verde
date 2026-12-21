@@ -65,7 +65,7 @@ public class EscenarioController : MonoBehaviour
         Escenario = gameObject;
         escenariosCanvas = GetComponentsInChildren<Canvas>();
 
-        if (escenariosCanvas.Length < 4)
+        if (escenariosCanvas.Length < 3)
         {
             Debug.LogError($"Faltan los otros escenariosen {name}");
         }
@@ -144,7 +144,7 @@ public class EscenarioController : MonoBehaviour
 
     public void DesactivarCanvas(Canvas canvaNombre)
     {
-        if (escenariosCanvas.Length >= 4)
+        if (escenariosCanvas.Length >= 3)
         {
             canvasMenuPrincipal.enabled = false;
             canvasPausa.enabled = false;
