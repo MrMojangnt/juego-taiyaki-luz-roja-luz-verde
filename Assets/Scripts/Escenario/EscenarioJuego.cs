@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Linq;
 
 public class EscenarioJuego : MonoBehaviour
 {
@@ -10,6 +11,10 @@ public class EscenarioJuego : MonoBehaviour
 
     [SerializeField] public Vector2 posRespawn;
     public Vector2 posJugador;
+
+    [Header("HUD PUNTOS")]//creo que solo será de vida igual
+    [SerializeField] public Image panelCorazones;
+    [SerializeField] public Image[] corazones;
 
 
     [Header("Menu Muerte")]
@@ -22,12 +27,12 @@ public class EscenarioJuego : MonoBehaviour
 
     private void Start()
     {
-        if(jugadorObject == null)
+        if (jugadorObject == null)
         {
-            jugadorObject = GameObject.FindGameObjectWithTag("Player");    
+            jugadorObject = GameObject.FindGameObjectWithTag("Player");
         }
 
-        if(jugadorObject == null)
+        if (jugadorObject == null)
         {
             Debug.LogError($"No detecta el gameObject del jugador en {name}");
             return;
@@ -58,7 +63,7 @@ public class EscenarioJuego : MonoBehaviour
         }
 
         canvasMenuMuerte.enabled = false;
-        
+
         jugadorObject.transform.position = posRespawn;
     }
 
@@ -85,16 +90,41 @@ public class EscenarioJuego : MonoBehaviour
 
         return playerScript;
     }
-    
+
+    //lo de la vida
+    public void SetearCorazones()
+    {
+        if (jugadorScript == null)
+        {
+            Debug.LogError("Escenario Juego no tiene asignado jugadorScript");
+            return;
+        }
+
+        if(corazones.Length == 0) return;
+
+        if(jugadorScript.vidaActual == 0)
+        {
+            foreach (Image i in corazones)
+            {
+                i.enabled = false;
+            }
+        }
+        else
+        {
+            
+        }
+    }
+
     //para revivir
     public void Respawnear()
     {
-        if(PanelMuerteAbierto == true)
+        if (PanelMuerteAbierto == true)
         {
             PanelMuerteAbierto = false;
             canvasMenuMuerte.enabled = false;
         }
 
+        jugadorScript.vidaActual = 3;
         jugadorScript.transform.position = posRespawn;
         jugadorScript.velocidad = 5f;
     }
@@ -102,7 +132,7 @@ public class EscenarioJuego : MonoBehaviour
     //lo del panel muerte
     public void Verificar0VidasJugador()
     {
-        if(jugadorScript.vidaActual == 0)
+        if (jugadorScript.vidaActual == 0)
         {
             ActivarPanelMuerte();
         }
@@ -110,7 +140,7 @@ public class EscenarioJuego : MonoBehaviour
 
     public void ActivarPanelMuerte()
     {
-        if(PanelMuerteAbierto == true) return;
+        if (PanelMuerteAbierto == true) return;
 
         PanelMuerteAbierto = true;
         canvasMenuMuerte.enabled = true;
@@ -134,7 +164,7 @@ public class EscenarioJuego : MonoBehaviour
 
         botonSalirAMenuPrincipal.onClick.AddListener(() =>
         {
-            
+
         });
     }
 

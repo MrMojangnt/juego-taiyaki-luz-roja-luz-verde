@@ -41,8 +41,8 @@ public class EscenarioController : MonoBehaviour
     [SerializeField] public TMP_Text textoPausa;
     [SerializeField] public Button botonReanudar;
     [SerializeField] public TMP_Text textoBotonReanudar;
-    [SerializeField] public Button botonSalirAlMenu;
-    [SerializeField] public TMP_Text textoBotonSalirAlMenu;
+    [SerializeField] public Button botonSalirAlMenuPrincipalPausa;
+    [SerializeField] public TMP_Text textoBotonSalirAlMenuPrincipalPausa;
     [SerializeField] public Button botonVolumenJuegoPausa;
     [SerializeField] public Button botonVolumenMusicaPausa;
     private bool panelPausaAbierto;
@@ -50,8 +50,8 @@ public class EscenarioController : MonoBehaviour
     [Header("Configuracion")] //solo es para el volumen, podes o mutear todo o dejarlo todo alto xd
     [SerializeField] public Canvas canvasConfiguracion;
     [SerializeField] public Image panelConfiguracion;
-    [SerializeField] public TMP_Text ttituloConfiguracion;
-    [SerializeField] public Button botonSalirAMenuPausa;
+    [SerializeField] public TMP_Text tituloConfiguracion;
+    [SerializeField] public Button botonSalirAlMenuPrincipal;
     [SerializeField] public Button botonVolumenJuego;//no tiene texto, solo icono
     [SerializeField] public Button botonVolumenMusica;//no tiene texto, solo icono
     public bool volumenMusicaActivado;
@@ -289,14 +289,14 @@ public class EscenarioController : MonoBehaviour
 
     private void SetearBotonesPausa()
     {
-        if (botonSalirAlMenu == null || botonReanudar == null || botonVolumenJuegoPausa == null || botonVolumenMusicaPausa == null)
+        if (botonSalirAlMenuPrincipalPausa == null || botonReanudar == null || botonVolumenJuegoPausa == null || botonVolumenMusicaPausa == null)
         {
             Debug.LogError($"Falta asignar un botón en {name}");
             return;
         }
 
         botonReanudar.onClick.RemoveAllListeners();
-        botonSalirAlMenu.onClick.RemoveAllListeners();
+        botonSalirAlMenuPrincipalPausa.onClick.RemoveAllListeners();
         botonVolumenJuegoPausa.onClick.RemoveAllListeners();
         botonVolumenMusicaPausa.onClick.RemoveAllListeners();
 
@@ -307,12 +307,12 @@ public class EscenarioController : MonoBehaviour
         });
         textoBotonReanudar.text = "Volver al Juego";//alch no se si suena mejor eso o reanudar que dificil tomar decisiones creativas solo
 
-        botonSalirAlMenu.onClick.AddListener(() =>
+        botonSalirAlMenuPrincipalPausa.onClick.AddListener(() =>
         {
             panelPausaAbierto = false;
             CambiarEstado(Estados.MenuPrincipal);
         });
-        textoBotonSalirAlMenu.text = "Salir";
+        textoBotonSalirAlMenuPrincipalPausa.text = "Salir";
 
         botonVolumenJuegoPausa.onClick.AddListener(() =>
         {
@@ -345,7 +345,7 @@ public class EscenarioController : MonoBehaviour
 
     private void SetearBotonesConfiguracion()
     {
-        if (botonVolumenJuego == null || botonVolumenMusica == null || botonSalirAMenuPausa == null)
+        if (botonVolumenJuego == null || botonVolumenMusica == null || botonSalirAlMenuPrincipal == null)
         {
             Debug.LogError($"{name} no tiene asignados los botones de la configuracion (salir o volumen)");
             return;
@@ -353,7 +353,7 @@ public class EscenarioController : MonoBehaviour
 
         botonVolumenJuego.onClick.RemoveAllListeners();
         botonVolumenMusica.onClick.RemoveAllListeners();
-        botonSalirAMenuPausa.onClick.RemoveAllListeners();
+        botonSalirAlMenuPrincipal.onClick.RemoveAllListeners();
 
         botonVolumenJuego.onClick.AddListener(() =>
         {
@@ -367,9 +367,9 @@ public class EscenarioController : MonoBehaviour
             CambiarVolumenMusica();
         });
 
-        botonSalirAMenuPausa.onClick.AddListener(() =>
+        botonSalirAlMenuPrincipal.onClick.AddListener(() =>
         {
-            CambiarEstado(Estados.Pausa);
+            CambiarEstado(Estados.MenuPrincipal);
         });
     }
 
