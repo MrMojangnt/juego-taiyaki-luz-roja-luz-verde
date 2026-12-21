@@ -4,11 +4,11 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - Jugando
   - Menu Configuracion
   - Menu Principal
   - Menu Pausa
   - Menu Muerte
+  - in game
   layers:
   - Default
   - TransparentFX

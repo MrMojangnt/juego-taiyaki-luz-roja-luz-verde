@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class MyUtilities : MonoBehaviour
 {
-    public static void DesactivarCanvas(Canvas canvaNombre, GameObject objeto)
+    public static void DesactivarCanvas(GameObject objeto)
     {
         var escenariosCanvas = objeto.GetComponentsInChildren<Canvas>();
 
@@ -11,8 +11,6 @@ public class MyUtilities : MonoBehaviour
         {
             i.enabled = false;
         }
-
-        canvaNombre.enabled = true;
     }
 
     public static Canvas BuscarCanvasPorSiAcasoSonNulos(string tag, GameObject objeto)

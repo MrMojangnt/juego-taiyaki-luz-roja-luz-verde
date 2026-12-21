@@ -4,7 +4,7 @@ using TMPro;
 
 public class EscenarioJuego : MonoBehaviour
 {
-    private GameObject objetoPadre;
+    public GameObject objetoPadre;
     [SerializeField] public GameObject jugadorObject;
     [SerializeField] public Player jugadorScript;
 
@@ -58,6 +58,8 @@ public class EscenarioJuego : MonoBehaviour
         }
 
         canvasMenuMuerte.enabled = false;
+        
+        jugadorObject.transform.position = posRespawn;
     }
 
     private void Update()

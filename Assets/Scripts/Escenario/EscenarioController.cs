@@ -21,6 +21,7 @@ public class EscenarioController : MonoBehaviour
 
 
     [Header("Juego")]
+    [SerializeField] GameObject escenarioJuegoObject;
     [SerializeField] EscenarioJuego escenarioJuego;
 
     [Header("Menu Principal")]
@@ -80,13 +81,27 @@ public class EscenarioController : MonoBehaviour
             return;
         }
 
-        if(escenarioJuego == null)
+        if (escenarioJuegoObject == null)
+        {
+            escenarioJuegoObject = GameObject.FindGameObjectWithTag("in game"); //alch no se me ocurrio mejor nombre
+        }
+
+        if (escenarioJuegoObject == null)
+        {
+            Debug.LogError($"No existe el objeto del escenario o no tiene la tag \"in game\"");
+            return;
+        }
+
+        if (escenarioJuego == null)
         {
             Debug.LogError($"{name} no tiene asignado escenarioJuego (el script)");
             return;
         }
 
-        if(escenarioJuego.jugadorScript != null)
+        escenarioJuegoObject.SetActive(false);
+        escenarioJuego.jugadorObject.SetActive(false);
+
+        if (escenarioJuego.jugadorScript != null)
         {
             escenarioJuego.jugadorScript.velocidad = 0f;
         }
@@ -95,7 +110,7 @@ public class EscenarioController : MonoBehaviour
         CambiarVolumenMusica();
 
         estadoActual = Estados.MenuPrincipal;
-        DesactivarCanvas(canvasConfiguracion);
+        DesactivarCanvas(canvasMenuPrincipal);
         CambiarEstado(estadoActual);
 
     }
@@ -110,10 +125,6 @@ public class EscenarioController : MonoBehaviour
             return;
         }
 
-        if(estadoActual == Estados.Jugando)
-        {
-            escenarioJuego.jugadorScript.velocidad = 5f;
-        }
 
         if (teclado.escapeKey.wasPressedThisFrame == false) return;
 
@@ -121,13 +132,11 @@ public class EscenarioController : MonoBehaviour
         {
             CambiarEstado(Estados.Pausa);
         }
-
-        if(teclado.escapeKey.wasPressedThisFrame == true && estadoActual == Estados.Configuracion)
+        else if (teclado.escapeKey.wasPressedThisFrame == true && estadoActual == Estados.Configuracion)
         {
             CambiarEstado(Estados.MenuPrincipal);
         }
-
-        if(teclado.escapeKey.wasPressedThisFrame == true && estadoActual == Estados.Pausa)
+        else if (teclado.escapeKey.wasPressedThisFrame == true && estadoActual == Estados.Pausa)
         {
             CambiarEstado(Estados.Jugando);
         }
@@ -137,14 +146,17 @@ public class EscenarioController : MonoBehaviour
     //para controlar los estados de escena
     public void CambiarEstado(Estados nuevoEstado)
     {
+        Debug.Log($"[{name} #{GetEntityId()}] {estadoActual} -> {nuevoEstado} (frame {Time.frameCount})", this);
         switch (nuevoEstado)
         {
             case Estados.MenuPrincipal:
                 estadoActual = Estados.MenuPrincipal;
+                escenarioJuego.jugadorObject.SetActive(false);
                 ActivarMenuPrincipal();
                 break;
             case Estados.Jugando:
                 estadoActual = Estados.Jugando;
+                ActivarMenuJuego();//lol ni es un menu pero bueno
                 break;
             case Estados.Pausa:
                 estadoActual = Estados.Pausa;
@@ -152,6 +164,7 @@ public class EscenarioController : MonoBehaviour
                 break;
             case Estados.Configuracion:
                 estadoActual = Estados.Configuracion;
+                escenarioJuego.jugadorObject.SetActive(false);
                 ActivarMenuConfiguracion();
                 break;
         }
@@ -168,6 +181,20 @@ public class EscenarioController : MonoBehaviour
 
         canvaNombre.enabled = true;
 
+    }
+
+    //activar menuJuego
+    public void ActivarMenuJuego()
+    {
+        //por si acaso
+        estadoActual = Estados.Jugando;
+        panelPausaAbierto = false;
+
+        MyUtilities.DesactivarCanvas(gameObject);
+
+        escenarioJuegoObject.SetActive(true);
+        escenarioJuego.jugadorObject.SetActive(true);
+        escenarioJuego.jugadorScript.velocidad = 5f;
     }
 
     //lo del menu principal
@@ -244,6 +271,7 @@ public class EscenarioController : MonoBehaviour
         if (canvasPausa == null)
         {
             Debug.LogError($"No hay canvas asignado para la pausa en {name}");
+            return;
         }
 
         if (panelPausaAbierto == true) return;
@@ -253,8 +281,10 @@ public class EscenarioController : MonoBehaviour
             canvasConfiguracion.enabled = false;
         }
 
+        escenarioJuego.jugadorScript.velocidad = 0f;
         panelPausaAbierto = true;
         canvasPausa.enabled = true;
+        estadoActual = Estados.Pausa;
         SetearBotonesPausa();
     }
 
@@ -273,6 +303,7 @@ public class EscenarioController : MonoBehaviour
 
         botonReanudar.onClick.AddListener(() =>
         {
+            panelPausaAbierto = false;
             CambiarEstado(Estados.Jugando);
         });
         textoBotonReanudar.text = "Volver al Juego";//alch no se si suena mejor eso o reanudar que dificil tomar decisiones creativas solo
@@ -286,7 +317,7 @@ public class EscenarioController : MonoBehaviour
 
         botonVolumenJuegoPausa.onClick.AddListener(() =>
         {
-           CambiarVolumenJuego(); 
+            CambiarVolumenJuego();
         });
 
         botonVolumenMusicaPausa.onClick.AddListener(() =>
