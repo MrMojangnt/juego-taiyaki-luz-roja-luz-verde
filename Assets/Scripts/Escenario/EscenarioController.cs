@@ -42,8 +42,8 @@ public class EscenarioController : MonoBehaviour
     [SerializeField] public TMP_Text textoBotonReanudar;
     [SerializeField] public Button botonSalirAlMenu;
     [SerializeField] public TMP_Text textoBotonSalirAlMenu;
-    [SerializeField] public Button botonConfiguracionPausa;
-    [SerializeField] public TMP_Text textoBotonConfiguracionPausa;
+    [SerializeField] public Button botonVolumenJuegoPausa;
+    [SerializeField] public Button botonVolumenMusicaPausa;
     private bool panelPausaAbierto;
 
     [Header("Configuracion")] //solo es para el volumen, podes o mutear todo o dejarlo todo alto xd
@@ -57,8 +57,6 @@ public class EscenarioController : MonoBehaviour
     public bool volumenJuegoActivado;
     [SerializeField] public AudioSource audioJuego;
     [SerializeField] public AudioSource audioMusica;
-    //como soy boludo y no quiero validar mas, esto para hacer que al presionar escape lleve a un estado distinto
-    public bool EsLaConfiguracionDelMenuPrincipal;
 
     private void Start()
     {
@@ -108,14 +106,14 @@ public class EscenarioController : MonoBehaviour
             CambiarEstado(Estados.Pausa);
         }
 
-        if (teclado.escapeKey.wasPressedThisFrame == true && estadoActual == Estados.Configuracion && EsLaConfiguracionDelMenuPrincipal == true)
+        if(teclado.escapeKey.wasPressedThisFrame == true && estadoActual == Estados.Configuracion)
         {
             CambiarEstado(Estados.MenuPrincipal);
         }
 
-        if (teclado.escapeKey.wasPressedThisFrame == true && estadoActual == Estados.Configuracion && EsLaConfiguracionDelMenuPrincipal == false)
+        if(teclado.escapeKey.wasPressedThisFrame == true && estadoActual == Estados.Pausa)
         {
-            CambiarEstado(Estados.Pausa);
+            CambiarEstado(Estados.Jugando);
         }
 
     }
@@ -203,7 +201,6 @@ public class EscenarioController : MonoBehaviour
         botonConfiguracion.onClick.AddListener(() =>
         {
             //aqui no se borra el menu porque la configuracion no ocupara toda la pantalla
-            EsLaConfiguracionDelMenuPrincipal = true;
             CambiarEstado(Estados.Configuracion);
         });
         textoBotonConfiguracion.text = "Configuración";
@@ -247,7 +244,7 @@ public class EscenarioController : MonoBehaviour
 
     private void SetearBotonesPausa()
     {
-        if (botonSalirAlMenu == null || botonReanudar == null || botonConfiguracionPausa == null)
+        if (botonSalirAlMenu == null || botonReanudar == null || botonVolumenJuegoPausa == null || botonVolumenMusicaPausa == null)
         {
             Debug.LogError($"Falta asignar un botón en {name}");
             return;
@@ -255,7 +252,8 @@ public class EscenarioController : MonoBehaviour
 
         botonReanudar.onClick.RemoveAllListeners();
         botonSalirAlMenu.onClick.RemoveAllListeners();
-        botonConfiguracionPausa.onClick.RemoveAllListeners();
+        botonVolumenJuegoPausa.onClick.RemoveAllListeners();
+        botonVolumenMusicaPausa.onClick.RemoveAllListeners();
 
         botonReanudar.onClick.AddListener(() =>
         {
@@ -270,13 +268,15 @@ public class EscenarioController : MonoBehaviour
         });
         textoBotonSalirAlMenu.text = "Salir";
 
-        botonConfiguracionPausa.onClick.AddListener(() =>
+        botonVolumenJuegoPausa.onClick.AddListener(() =>
         {
-            EsLaConfiguracionDelMenuPrincipal = false;
-            CambiarEstado(Estados.Configuracion);
+           CambiarVolumenJuego(); 
         });
-        textoBotonConfiguracionPausa.text = "Configuracion";
 
+        botonVolumenMusicaPausa.onClick.AddListener(() =>
+        {
+            CambiarVolumenMusica();
+        });
     }
 
     //lo de la configuracion
