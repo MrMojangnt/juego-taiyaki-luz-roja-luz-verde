@@ -146,7 +146,6 @@ public class EscenarioController : MonoBehaviour
     //para controlar los estados de escena
     public void CambiarEstado(Estados nuevoEstado)
     {
-        Debug.Log($"[{name} #{GetEntityId()}] {estadoActual} -> {nuevoEstado} (frame {Time.frameCount})", this);
         switch (nuevoEstado)
         {
             case Estados.MenuPrincipal:
