@@ -1,20 +1,21 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using System.Linq;
 
 public class EscenarioJuego : MonoBehaviour
 {
     public GameObject objetoPadre;
     [SerializeField] public GameObject jugadorObject;
     [SerializeField] public Player jugadorScript;
+    [SerializeField] public EscenarioController escenarioControllerScript;
 
     [SerializeField] public Vector2 posRespawn;
     public Vector2 posJugador;
 
-    [Header("HUD PUNTOS")]//creo que solo será de vida igual
+    [Header("HUD VIDA")]
     [SerializeField] public Image panelCorazones;
     [SerializeField] public Image[] corazones;
+    public bool vidaCompleta;
 
 
     [Header("Menu Muerte")]
@@ -25,7 +26,35 @@ public class EscenarioJuego : MonoBehaviour
     [SerializeField] public Button botonRestart;//sera un icono de flecha sin txto
     [SerializeField] public Button botonSalirAMenuPrincipal;//sera una casita sin texto
 
+    private int ultimaVida = -1; //cambiar nombre después
     private void Start()
+    {
+        canvasMenuMuerte.enabled = false;
+
+        jugadorObject.transform.position = posRespawn;
+
+        vidaCompleta = true;
+        foreach (Image i in corazones)
+        {
+            i.enabled = true;
+        }
+    }
+
+    private void Update()
+    {
+        if(jugadorScript == null || jugadorObject == null) return;
+
+        posJugador = jugadorObject.transform.position;
+
+        if(jugadorScript.vidaActual != ultimaVida)
+        {
+            SetearCorazones(false);
+        }
+
+        Verificar0VidasJugador();
+    }
+
+    private bool InicializarVariables()
     {
         if (jugadorObject == null)
         {
@@ -34,8 +63,8 @@ public class EscenarioJuego : MonoBehaviour
 
         if (jugadorObject == null)
         {
-            Debug.LogError($"No detecta el gameObject del jugador en {name}");
-            return;
+            Debug.LogError($"No detect el gameObject del jugador en name");
+            return false;
         }
 
         if (jugadorScript == null)
@@ -46,30 +75,40 @@ public class EscenarioJuego : MonoBehaviour
         if (jugadorScript == null)
         {
             Debug.LogError($"{name} no tiene asignado el script del jugador");
-            return;
+            return false;
         }
 
         objetoPadre = transform.root.gameObject;
 
         if (objetoPadre == null)
         {
-            Debug.LogError($"{name} no está en la jerarquia del escenario. Ponelo ahi, respetá la jerarquia");
-            return;
+            Debug.LogError($"{name} no estáen la jerarquía del escenario. Ponelo ahi, respetá la jerarquía");
+            return false;
+        }
+
+        if (escenarioControllerScript == null)
+        {
+            escenarioControllerScript = FindAnyObjectByType<EscenarioController>();
         }
 
         if (canvasMenuMuerte == null)
         {
-            MyUtilities.BuscarCanvasPorSiAcasoSonNulos("Menu Muerte", objetoPadre);
+            canvasMenuMuerte = MyUtilities.BuscarCanvasPorSiAcasoSonNulos("Menu Muerte", objetoPadre);
         }
 
-        canvasMenuMuerte.enabled = false;
+        if (canvasMenuMuerte == null)
+        {
+            Debug.LogError($"No se encontró el canvas para la muerte en {name}");
+            return false;
+        }
 
-        jugadorObject.transform.position = posRespawn;
-    }
+        if (corazones == null || corazones.Length == 0 || corazones.Length > Player.vidaMaxima)
+        {
+            Debug.LogError("Las imagenes de los corazones no están puestos o hay más de 3");
+            return false;
+        }
 
-    private void Update()
-    {
-        Verificar0VidasJugador();
+        return true;
     }
 
     public Player BuscarJugadorScript()
@@ -92,26 +131,44 @@ public class EscenarioJuego : MonoBehaviour
     }
 
     //lo de la vida
-    public void SetearCorazones()
+    public void SetearCorazones(bool setear)
     {
-        if (jugadorScript == null)
+        int vidaActual = jugadorScript.vidaActual;
+
+        if(vidaActual < 0)
         {
-            Debug.LogError("Escenario Juego no tiene asignado jugadorScript");
-            return;
+            vidaActual = 0;
         }
 
-        if(corazones.Length == 0) return;
-
-        if(jugadorScript.vidaActual == 0)
+        if(vidaActual > corazones.Length)
         {
-            foreach (Image i in corazones)
+            vidaActual = corazones.Length;
+        }
+
+        if(setear == false && vidaActual == ultimaVida) return;
+
+        for (int i = 0; i< corazones.Length; i++)
+        {
+            if (corazones[i] == null) return;
+            
+            if(i < vidaActual)
             {
-                i.enabled = false;
+                corazones[i].enabled = true;
             }
+            else
+            {
+                corazones[i].enabled = false;
+            }
+        }
+
+        ultimaVida = vidaActual;
+        if(vidaActual == corazones.Length)
+        {
+            vidaCompleta = true;
         }
         else
         {
-            
+            vidaCompleta = false;
         }
     }
 
