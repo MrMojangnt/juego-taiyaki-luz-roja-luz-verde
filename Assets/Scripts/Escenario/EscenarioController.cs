@@ -80,6 +80,17 @@ public class EscenarioController : MonoBehaviour
             return;
         }
 
+        if(escenarioJuego == null)
+        {
+            Debug.LogError($"{name} no tiene asignado escenarioJuego (el script)");
+            return;
+        }
+
+        if(escenarioJuego.jugadorScript != null)
+        {
+            escenarioJuego.jugadorScript.velocidad = 0f;
+        }
+
         CambiarVolumenJuego();
         CambiarVolumenMusica();
 
@@ -95,8 +106,13 @@ public class EscenarioController : MonoBehaviour
 
         if (teclado == null)
         {
-            Debug.LogError("LOL NO DETECTA ERROR ESCENARIO CONTROLLER");
+            Debug.LogError("LOL NO DETECTA TECLADO ERROR ESCENARIO CONTROLLER");
             return;
+        }
+
+        if(estadoActual == Estados.Jugando)
+        {
+            escenarioJuego.jugadorScript.velocidad = 5f;
         }
 
         if (teclado.escapeKey.wasPressedThisFrame == false) return;

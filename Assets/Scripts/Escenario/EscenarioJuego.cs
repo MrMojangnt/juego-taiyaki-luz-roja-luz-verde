@@ -56,20 +56,13 @@ public class EscenarioJuego : MonoBehaviour
         {
             MyUtilities.BuscarCanvasPorSiAcasoSonNulos("Menu Muerte", objetoPadre);
         }
+
+        canvasMenuMuerte.enabled = false;
     }
 
     private void Update()
     {
-        if (PanelMuerteAbierto == false)
-        {
-            //algo para abrir eso
-            PanelMuerteAbierto = true;
-        }
-
-        if(Estadito.estadoActual == Estados.Pausa)
-        {
-            jugadorScript.velocidad = 0f;
-        }
+        Verificar0VidasJugador();
     }
 
     public Player BuscarJugadorScript()
@@ -92,8 +85,35 @@ public class EscenarioJuego : MonoBehaviour
     }
     
     //para revivir
+    public void Respawnear()
+    {
+        if(PanelMuerteAbierto == true)
+        {
+            PanelMuerteAbierto = false;
+            canvasMenuMuerte.enabled = false;
+        }
+
+        jugadorScript.transform.position = posRespawn;
+        jugadorScript.velocidad = 5f;
+    }
 
     //lo del panel muerte
+    public void Verificar0VidasJugador()
+    {
+        if(jugadorScript.vidaActual == 0)
+        {
+            ActivarPanelMuerte();
+        }
+    }
+
+    public void ActivarPanelMuerte()
+    {
+        if(PanelMuerteAbierto == true) return;
+
+        PanelMuerteAbierto = true;
+        canvasMenuMuerte.enabled = true;
+        SetearBotones();
+    }
     public void SetearBotones()
     {
         if (botonRestart == null || botonSalirAMenuPrincipal == null)
@@ -107,7 +127,7 @@ public class EscenarioJuego : MonoBehaviour
 
         botonRestart.onClick.AddListener(() =>
         {
-            
+            Respawnear();
         });
 
         botonSalirAMenuPrincipal.onClick.AddListener(() =>
