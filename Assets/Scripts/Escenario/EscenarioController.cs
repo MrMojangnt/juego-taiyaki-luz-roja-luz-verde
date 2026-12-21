@@ -86,6 +86,7 @@ public class EscenarioController : MonoBehaviour
         CambiarVolumenMusica();
 
         estadoActual = Estados.MenuPrincipal;
+        DesactivarCanvas(canvasConfiguracion);
         CambiarEstado(estadoActual);
 
     }
