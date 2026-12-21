@@ -65,6 +65,11 @@ public class EscenarioJuego : MonoBehaviour
             //algo para abrir eso
             PanelMuerteAbierto = true;
         }
+
+        if(Estadito.estadoActual == Estados.Pausa)
+        {
+            jugadorScript.velocidad = 0f;
+        }
     }
 
     public Player BuscarJugadorScript()
