@@ -31,5 +31,6 @@ public struct SpritesPorColor
 public class VehiculoData : ScriptableObject
 {
     public string nombreCarro;
+    public TipoCarro tipoCarroVehiculo;
     public SpritesPorColor[] spritesPorColores;
 }
