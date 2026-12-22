@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class MyUtilities : MonoBehaviour
@@ -27,4 +26,22 @@ public class MyUtilities : MonoBehaviour
 
         return null;
     }
+
+    public static void IrAlMenuConFade(
+        TransicionController transicionScript, EscenarioController escenarioScript,
+        Estados estado, Canvas canvasActual = null)
+    {
+        if (transicionScript == null)
+        {
+            if (canvasActual != null) canvasActual.enabled = false;
+            escenarioScript.CambiarEstado(estado);
+            return;
+        }
+        transicionScript.EjecutarTransicion(() =>
+        {
+            if (canvasActual != null) canvasActual.enabled = false;
+            escenarioScript.CambiarEstado(estado);
+        });
+    }
+
 }

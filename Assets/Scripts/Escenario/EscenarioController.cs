@@ -19,7 +19,6 @@ public class EscenarioController : MonoBehaviour
     public Estados estadoActual;
     public Canvas[] escenariosCanvas;
 
-
     [Header("Juego")]
     [SerializeField] GameObject escenarioJuegoObject;
     [SerializeField] EscenarioJuego escenarioJuego;
