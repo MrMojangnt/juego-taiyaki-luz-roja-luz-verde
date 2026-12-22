@@ -152,11 +152,13 @@ public class EscenarioController : MonoBehaviour
         {
             case Estados.MenuPrincipal:
                 estadoActual = Estados.MenuPrincipal;
+                escenarioJuego.objetoPadre.SetActive(false);
                 escenarioJuego.jugadorObject.SetActive(false);
                 ActivarMenuPrincipal();
                 break;
             case Estados.Jugando:
                 estadoActual = Estados.Jugando;
+                escenarioJuego.objetoPadre.SetActive(true);
                 ActivarMenuJuego();//lol ni es un menu pero bueno
                 break;
             case Estados.Pausa:
@@ -165,6 +167,7 @@ public class EscenarioController : MonoBehaviour
                 break;
             case Estados.Configuracion:
                 estadoActual = Estados.Configuracion;
+                escenarioJuego.objetoPadre.SetActive(false);
                 escenarioJuego.jugadorObject.SetActive(false);
                 ActivarMenuConfiguracion();
                 break;

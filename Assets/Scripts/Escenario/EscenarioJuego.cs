@@ -13,10 +13,14 @@ public class EscenarioJuego : MonoBehaviour
     [SerializeField] public Player jugadorScript;
 
     [Header("Posiciones del jugador")]
-    [SerializeField] public Vector2 posRespawn;
+    private Vector2 posRespawn;
     public Vector2 posJugador;
 
+    [Header("El mapa")]
+    [SerializeField] public Canvas canvasBackground;
+
     [Header("HUD VIDA")]
+    [SerializeField] public Canvas canvasHUD;
     [SerializeField] public Image panelCorazones;
     [SerializeField] public Image[] corazones;
     public bool vidaCompleta;
@@ -36,6 +40,11 @@ public class EscenarioJuego : MonoBehaviour
 
         canvasMenuMuerte.enabled = false;
         PanelMuerteAbierto = false;
+
+        canvasHUD.enabled = false;
+        canvasBackground.enabled = true;
+
+        posRespawn = new Vector2(-6.402f, 0.293f);
 
         jugadorObject.transform.position = posRespawn;
         posJugador = posRespawn;
@@ -103,6 +112,18 @@ public class EscenarioJuego : MonoBehaviour
         if (canvasMenuMuerte == null)
         {
             Debug.LogError($"No se encontró el canvas para la muerte en {name}");
+            return false;
+        }
+
+        if(canvasBackground == null)
+        {
+            Debug.LogError("No hay mapa en escenario juego");
+            return false;
+        }
+
+        if(canvasHUD == null)
+        {
+            Debug.LogError("No hay canvas HUD en escenario Juego");
             return false;
         }
 
@@ -233,6 +254,8 @@ public class EscenarioJuego : MonoBehaviour
         {
             PanelMuerteAbierto = false;
             canvasMenuMuerte.enabled = false;
+            canvasHUD.enabled = false;
+            canvasBackground.enabled = false;
             escenarioControllerScript.CambiarEstadoConFade(transicionControllerScript, Estados.MenuPrincipal, canvasMenuMuerte);
         });
     }
