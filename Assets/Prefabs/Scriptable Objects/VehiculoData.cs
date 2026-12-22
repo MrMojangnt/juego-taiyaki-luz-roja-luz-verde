@@ -17,6 +17,7 @@ public enum TipoCarro
 {
     Coupe,
     Civic,
+    Sedan,
 }
 
 [Serializable]
