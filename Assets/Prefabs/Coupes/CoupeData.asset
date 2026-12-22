@@ -12,7 +12,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ec5d06d5c309c60894537a8b03f266d, type: 3}
   m_Name: CoupeData
   m_EditorClassIdentifier: Assembly-CSharp::CoupeData
-  nombreCarro: Coupe Black
-  colorCarro: 0
-  carroViendoPaArriba: {fileID: -1304804951686673309, guid: 0b681c9312683846496ae0424a724512, type: 3}
-  carroViendoPaAbajo: {fileID: -6866565600989154947, guid: ea1e3df806576e7b38025a31a9b75027, type: 3}
+  nombreCarro: Coupe Data
+  tipoCarroVehiculo: 0
+  spritesPorColores:
+  - color: 0
+    carroViendoPaAbajo: {fileID: -6866565600989154947, guid: ea1e3df806576e7b38025a31a9b75027, type: 3}
+    carroViendoPaArriba: {fileID: -1304804951686673309, guid: 0b681c9312683846496ae0424a724512, type: 3}
+  - color: 1
+    carroViendoPaAbajo: {fileID: -2339200665237828357, guid: 857cc1135ba452081a803fa45e17b834, type: 3}
+    carroViendoPaArriba: {fileID: -5526819090219441889, guid: bb3f1b574bc7f2059aaa75fdb674e798, type: 3}
+  - color: 2
+    carroViendoPaAbajo: {fileID: 942740202009524230, guid: ebfede70e1f66a2b1bde6d4061b57940, type: 3}
+    carroViendoPaArriba: {fileID: 1277779303158782761, guid: 0246bc6b50d3ab398829b50bbb2ad69c, type: 3}
+  - color: 3
+    carroViendoPaAbajo: {fileID: -1161126897594785686, guid: 1f565000f7670a7be88a906ee17a8625, type: 3}
+    carroViendoPaArriba: {fileID: -3149290734169231523, guid: 2f3906564f439a8b49dd1fd89daf31df, type: 3}
+  - color: 4
+    carroViendoPaAbajo: {fileID: -6789971381095317291, guid: 7d99a54f6e093e77da0036c22f7684f9, type: 3}
+    carroViendoPaArriba: {fileID: -8487430817859165630, guid: 7e62240395ebb98e995dd4756e9037fd, type: 3}
+  - color: 5
+    carroViendoPaAbajo: {fileID: 6915406473631096813, guid: 9c86e04c6f25dc986be0cb0b393f6a2c, type: 3}
+    carroViendoPaArriba: {fileID: 2691354704430743243, guid: 9e582d8f2b2427381a6305955626f1e3, type: 3}
+  - color: 6
+    carroViendoPaAbajo: {fileID: 8031012019632845989, guid: c7491741e757b47708af2fa26d1b0e19, type: 3}
+    carroViendoPaArriba: {fileID: 6565746865680088356, guid: 9d0518073d213db9b9a6468cef358c5c, type: 3}
+  - color: 7
+    carroViendoPaAbajo: {fileID: -8944182259521213363, guid: 7ecfb0da291449a0a9fd5254b69f6e86, type: 3}
+    carroViendoPaArriba: {fileID: 4244012854329951932, guid: beda2c9e7e0d1ad1f8aca4f7c325fb63, type: 3}
