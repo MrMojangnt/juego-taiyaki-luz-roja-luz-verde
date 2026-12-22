@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ec5d06d5c309c60894537a8b03f266d, type: 3}
+  m_Name: SupercarData
+  m_EditorClassIdentifier: Assembly-CSharp::VehiculoData
+  nombreCarro: Supercar Data
+  tipoCarroVehiculo: 4
+  spritesPorColores:
+  - color: 0
+    carroViendoPaAbajo: {fileID: -4817704691247132461, guid: 0087ed0b1f3629d498e01df8e0fb027f, type: 3}
+    carroViendoPaArriba: {fileID: -9045251866418807178, guid: 008e30c77410399bdb3727b0908ab874, type: 3}
+  - color: 1
+    carroViendoPaAbajo: {fileID: -5608532330082032929, guid: 9390553e16e793a5992e2690126f97ae, type: 3}
+    carroViendoPaArriba: {fileID: -8652965903576569549, guid: f9952e641dcf7eb77a3e0239a27e598c, type: 3}
+  - color: 2
+    carroViendoPaAbajo: {fileID: -6996812364039203653, guid: caee348c26cd7750d9c40f30418328b1, type: 3}
+    carroViendoPaArriba: {fileID: -2420053264807653826, guid: 49176167eea3ea340815c010e7bbaba6, type: 3}
+  - color: 3
+    carroViendoPaAbajo: {fileID: 7500650103344021372, guid: 2ea2f3425ddedfe828e83ba16c167bc4, type: 3}
+    carroViendoPaArriba: {fileID: -8076391443381385086, guid: 338f3cce4745cbefeba5ba2e47b9d668, type: 3}
+  - color: 4
+    carroViendoPaAbajo: {fileID: 0}
+    carroViendoPaArriba: {fileID: 0}
+  - color: 0
+    carroViendoPaAbajo: {fileID: 0}
+    carroViendoPaArriba: {fileID: 0}
+  - color: 0
+    carroViendoPaAbajo: {fileID: 0}
+    carroViendoPaArriba: {fileID: 0}
+  - color: 0
+    carroViendoPaAbajo: {fileID: 0}
+    carroViendoPaArriba: {fileID: 0}

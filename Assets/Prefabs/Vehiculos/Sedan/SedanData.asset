@@ -12,6 +12,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ec5d06d5c309c60894537a8b03f266d, type: 3}
   m_Name: SedanData
   m_EditorClassIdentifier: Assembly-CSharp::VehiculoData
-  nombreCarro: 
-  tipoCarroVehiculo: 0
-  spritesPorColores: []
+  nombreCarro: Sedan Data
+  tipoCarroVehiculo: 2
+  spritesPorColores:
+  - color: 0
+    carroViendoPaAbajo: {fileID: 503167832800731817, guid: 0c51884807cd8956b801ac95710ab28e, type: 3}
+    carroViendoPaArriba: {fileID: 463280268489408137, guid: 263554ad2764646a6825989a36c09ae6, type: 3}
+  - color: 1
+    carroViendoPaAbajo: {fileID: 4593067948388310662, guid: dbb2c4cf6bf444a96b5f5f35e95f3bc7, type: 3}
+    carroViendoPaArriba: {fileID: 6695078823110683863, guid: 47e37a686cf1cf6e387f0b7cfdbb0f8e, type: 3}
+  - color: 2
+    carroViendoPaAbajo: {fileID: 3996168382981781000, guid: 62d74723c95f001288e5628b69dc7dff, type: 3}
+    carroViendoPaArriba: {fileID: -6703846302568996190, guid: b00591ff25e26a44ba0d169798ab904c, type: 3}
+  - color: 3
+    carroViendoPaAbajo: {fileID: -8061651425803930377, guid: 2422169f781aef2da82fb68f81a529cb, type: 3}
+    carroViendoPaArriba: {fileID: 6672861303591188258, guid: fde82a585d39002eeb7bcc3307349ecc, type: 3}
+  - color: 4
+    carroViendoPaAbajo: {fileID: -1335036909236731300, guid: 4ffc2811a7e7e419583a598a792282cd, type: 3}
+    carroViendoPaArriba: {fileID: -7102754729108627646, guid: ea060fc20cf80dc7d8ebc74c52596f03, type: 3}
+  - color: 5
+    carroViendoPaAbajo: {fileID: 3514591780698968426, guid: f34c19a8d1a9557b9adb2faee9f13ebf, type: 3}
+    carroViendoPaArriba: {fileID: 6776207348322246166, guid: 5411f2d9b7a648f9b8cc4ad45a2c40ea, type: 3}
+  - color: 6
+    carroViendoPaAbajo: {fileID: 2770786510852756213, guid: b9507c3fd3d5dbb8296388e52068d0d5, type: 3}
+    carroViendoPaArriba: {fileID: 5937651337347247059, guid: b48252f9f03245703af9b0fab09f2772, type: 3}
+  - color: 7
+    carroViendoPaAbajo: {fileID: 7879383673396809219, guid: 6bac6239a84999dc9912e46a35100137, type: 3}
+    carroViendoPaArriba: {fileID: -7515187284821913105, guid: ce7a209306391cb1ca229427c35e3dc5, type: 3}
