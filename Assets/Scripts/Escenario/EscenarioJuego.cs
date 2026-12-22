@@ -6,9 +6,13 @@ public class EscenarioJuego : MonoBehaviour
 {
     public GameObject objetoPadre;
     [SerializeField] public GameObject jugadorObject;
-    [SerializeField] public Player jugadorScript;
+    
+    [Header("Referencias Importantes")]
+    [SerializeField] public TransicionController transicionControllerScript;
     [SerializeField] public EscenarioController escenarioControllerScript;
+    [SerializeField] public Player jugadorScript;
 
+    [Header("Posiciones del jugador")]
     [SerializeField] public Vector2 posRespawn;
     public Vector2 posJugador;
 
@@ -16,7 +20,6 @@ public class EscenarioJuego : MonoBehaviour
     [SerializeField] public Image panelCorazones;
     [SerializeField] public Image[] corazones;
     public bool vidaCompleta;
-
 
     [Header("Menu Muerte")]
     public bool PanelMuerteAbierto;
@@ -230,9 +233,8 @@ public class EscenarioJuego : MonoBehaviour
         {
             PanelMuerteAbierto = false;
             canvasMenuMuerte.enabled = false;
-            escenarioControllerScript.CambiarEstado(Estados.MenuPrincipal);
+            escenarioControllerScript.CambiarEstadoConFade(transicionControllerScript, Estados.MenuPrincipal, canvasMenuMuerte);
         });
     }
-
 
 }

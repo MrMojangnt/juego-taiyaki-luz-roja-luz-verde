@@ -19,6 +19,9 @@ public class EscenarioController : MonoBehaviour
     public Estados estadoActual;
     public Canvas[] escenariosCanvas;
 
+    [Header("Transicion")]
+    [SerializeField] public TransicionController transicionControllerScript;
+
     [Header("Juego")]
     [SerializeField] GameObject escenarioJuegoObject;
     [SerializeField] EscenarioJuego escenarioJuego;
@@ -181,6 +184,12 @@ public class EscenarioController : MonoBehaviour
 
     }
 
+    //transicion
+    public void CambiarEstadoConFade(TransicionController transicionControllerScript, Estados nuevoEstado, Canvas canvasActual = null)
+    {
+        MyUtilities.IrAlMenuConFade(transicionControllerScript, this, nuevoEstado, canvasActual);
+    }
+
     //activar menuJuego
     public void ActivarMenuJuego()
     {
@@ -234,7 +243,7 @@ public class EscenarioController : MonoBehaviour
         botonJugar.onClick.AddListener(() =>
         {
             canvasMenuPrincipal.enabled = false;
-            CambiarEstado(Estados.Jugando);
+            CambiarEstadoConFade(transicionControllerScript, Estados.Jugando);
         });
         textoBotonJugar.text = "Jugar";
 
@@ -309,7 +318,7 @@ public class EscenarioController : MonoBehaviour
         botonSalirAlMenuPrincipalPausa.onClick.AddListener(() =>
         {
             panelPausaAbierto = false;
-            CambiarEstado(Estados.MenuPrincipal);
+            CambiarEstadoConFade(transicionControllerScript, Estados.MenuPrincipal);
         });
         textoBotonSalirAlMenuPrincipalPausa.text = "Salir";
 
