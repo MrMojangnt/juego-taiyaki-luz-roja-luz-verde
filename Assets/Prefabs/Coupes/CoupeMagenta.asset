@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ec5d06d5c309c60894537a8b03f266d, type: 3}
+  m_Name: CoupeMagenta
+  m_EditorClassIdentifier: Assembly-CSharp::CoupeData
+  nombreCarro: Coupe Magenta
+  colorCarro: 4
+  carroViendoPaArriba: {fileID: -8487430817859165630, guid: 7e62240395ebb98e995dd4756e9037fd, type: 3}
+  carroViendoPaAbajo: {fileID: -6789971381095317291, guid: 7d99a54f6e093e77da0036c22f7684f9, type: 3}
