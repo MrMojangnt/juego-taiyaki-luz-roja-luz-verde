@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ec5d06d5c309c60894537a8b03f266d, type: 3}
+  m_Name: SUVData
+  m_EditorClassIdentifier: Assembly-CSharp::VehiculoData
+  nombreCarro: SUV Data
+  tipoCarroVehiculo: 5
+  spritesPorColores:
+  - color: 0
+    carroViendoPaAbajo: {fileID: -3340446007524327663, guid: 8fe9dc1a05e9179eb9834d3fa51c12a8, type: 3}
+    carroViendoPaArriba: {fileID: 7805367789223727257, guid: d71299d8a2bf194d98b76d577956ee58, type: 3}
+  - color: 1
+    carroViendoPaAbajo: {fileID: -2635603372318137961, guid: 378574117d7155bf0a5f4d4cde9439c2, type: 3}
+    carroViendoPaArriba: {fileID: 662490753949006871, guid: ac6a0c42eaafb0c02b7741c7ddc75d43, type: 3}
+  - color: 2
+    carroViendoPaAbajo: {fileID: -2481081812970046792, guid: 8974ae25eec3718488b5ba356e185738, type: 3}
+    carroViendoPaArriba: {fileID: -5509431240744532130, guid: 458b83c46bbfd6ac1b7ae34871a542ca, type: 3}
+  - color: 3
+    carroViendoPaAbajo: {fileID: 3334017914440534380, guid: bffc080750f3b2a2886c3f87af4a3fd5, type: 3}
+    carroViendoPaArriba: {fileID: 4342610665776726382, guid: ee9916894e74b14e4aaf41e425fa66df, type: 3}
+  - color: 4
+    carroViendoPaAbajo: {fileID: 8519477871614972061, guid: 885e837dd2a1dd2178ce2a62d180f724, type: 3}
+    carroViendoPaArriba: {fileID: 5600002976952848661, guid: 957cdcff759b8b4489b8903b9c5cd781, type: 3}
+  - color: 5
+    carroViendoPaAbajo: {fileID: 1424792595372089947, guid: 51e7fa97eda5b597f98b450f48e5a811, type: 3}
+    carroViendoPaArriba: {fileID: 2957816301117583351, guid: da50ce140a20c3f34b7bd73297ead05f, type: 3}
+  - color: 6
+    carroViendoPaAbajo: {fileID: -3452714853469351840, guid: acbefc4add0cf07dda500af114c955a7, type: 3}
+    carroViendoPaArriba: {fileID: -9012205569783186061, guid: 07fcc7265803ea235bf3ab3196d56f95, type: 3}
+  - color: 7
+    carroViendoPaAbajo: {fileID: -4854641635774751486, guid: a1f6e188fba6464b68211dc6e4985fb1, type: 3}
+    carroViendoPaArriba: {fileID: 2692250151005901135, guid: c178462d8f04a8dd6afbf97b78609717, type: 3}
+  multiplicadorVelocidad: 0

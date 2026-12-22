@@ -28,14 +28,15 @@ MonoBehaviour:
     carroViendoPaAbajo: {fileID: 7500650103344021372, guid: 2ea2f3425ddedfe828e83ba16c167bc4, type: 3}
     carroViendoPaArriba: {fileID: -8076391443381385086, guid: 338f3cce4745cbefeba5ba2e47b9d668, type: 3}
   - color: 4
-    carroViendoPaAbajo: {fileID: 0}
-    carroViendoPaArriba: {fileID: 0}
-  - color: 0
-    carroViendoPaAbajo: {fileID: 0}
-    carroViendoPaArriba: {fileID: 0}
-  - color: 0
-    carroViendoPaAbajo: {fileID: 0}
-    carroViendoPaArriba: {fileID: 0}
-  - color: 0
-    carroViendoPaAbajo: {fileID: 0}
-    carroViendoPaArriba: {fileID: 0}
+    carroViendoPaAbajo: {fileID: 6458500229549427354, guid: 96b89a01b075589869c958d2c6dafb20, type: 3}
+    carroViendoPaArriba: {fileID: -3170126243911700729, guid: b0ef61c76dd97b15283b185032e18fdb, type: 3}
+  - color: 5
+    carroViendoPaAbajo: {fileID: -1099785407014162314, guid: 0a7050f5a0c910e309b1955892f1f369, type: 3}
+    carroViendoPaArriba: {fileID: 6350253238182773127, guid: 963dfe33be216c1988acdd3d8a4e6043, type: 3}
+  - color: 6
+    carroViendoPaAbajo: {fileID: 5710079881684757425, guid: 55da8054fafa8d5b7b8e53a31c92831f, type: 3}
+    carroViendoPaArriba: {fileID: 2292562189237771937, guid: 618649d5e75a887f0bcfda21a88cc52a, type: 3}
+  - color: 7
+    carroViendoPaAbajo: {fileID: 9024760848638065929, guid: 8f8819c953c0b76bb91b5c6e56f68999, type: 3}
+    carroViendoPaArriba: {fileID: -5105200595573298129, guid: eb0080b28c4285f208292599eebe91f5, type: 3}
+  multiplicadorVelocidad: 1.5

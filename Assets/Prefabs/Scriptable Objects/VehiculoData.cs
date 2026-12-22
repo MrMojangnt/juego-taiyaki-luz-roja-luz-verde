@@ -20,7 +20,8 @@ public enum TipoCarro
     Civic,
     Sedan,
     Taxi,
-    Supercar
+    Supercar,
+    SUV
 }
 
 [Serializable]
@@ -37,4 +38,5 @@ public class VehiculoData : ScriptableObject
     public string nombreCarro;
     public TipoCarro tipoCarroVehiculo;
     public SpritesPorColor[] spritesPorColores;
+    public float multiplicadorVelocidad;
 }
