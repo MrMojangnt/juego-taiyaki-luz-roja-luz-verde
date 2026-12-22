@@ -10,7 +10,8 @@ public enum Colores
     Magenta,
     Red,
     White,
-    Yellow
+    Yellow,
+    UniqueColor
 }
 
 public enum TipoCarro
@@ -18,6 +19,8 @@ public enum TipoCarro
     Coupe,
     Civic,
     Sedan,
+    Taxi,
+    Supercar
 }
 
 [Serializable]
