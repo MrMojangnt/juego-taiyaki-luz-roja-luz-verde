@@ -1,0 +1,35 @@
+using UnityEngine;
+using System;
+
+public enum Colores
+{
+    Black,
+    Blue,
+    Brown,
+    Green,
+    Magenta,
+    Red,
+    White,
+    Yellow
+}
+
+public enum TipoCarro
+{
+    Coupe,
+    Civic,
+}
+
+[Serializable]
+public struct SpritesPorColor
+{
+    public Colores color;
+    public Sprite carroViendoPaAbajo;
+    public Sprite carroViendoPaArriba;
+}
+
+[CreateAssetMenu(fileName = "VehiculoData", menuName = "Vehiculos/VehiculoData")]
+public class VehiculoData : ScriptableObject
+{
+    public string nombreCarro;
+    public SpritesPorColor[] spritesPorColores;
+}
