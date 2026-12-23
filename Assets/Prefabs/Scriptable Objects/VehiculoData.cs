@@ -21,7 +21,9 @@ public enum TipoCarro
     Sedan,
     Taxi,
     Supercar,
-    SUV
+    SUV,
+    Limosina,
+    Pickup,
 }
 
 [Serializable]
@@ -39,4 +41,5 @@ public class VehiculoData : ScriptableObject
     public TipoCarro tipoCarroVehiculo;
     public SpritesPorColor[] spritesPorColores;
     public float multiplicadorVelocidad;
+    public float probabilidadDeAparecer; //se me acaba de ocurrir porque iba a hacer el scriptable object de la limosina lol
 }

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ec5d06d5c309c60894537a8b03f266d, type: 3}
+  m_Name: LimosinaData
+  m_EditorClassIdentifier: Assembly-CSharp::VehiculoData
+  nombreCarro: Limosina Data
+  tipoCarroVehiculo: 6
+  spritesPorColores:
+  - color: 0
+    carroViendoPaAbajo: {fileID: -1045292167865700949, guid: acdedec195881153c83db147d2b6fdc9, type: 3}
+    carroViendoPaArriba: {fileID: -50311770793401358, guid: 928ebc3dbb63d5a49939fd2fd00d7c4b, type: 3}
+  - color: 6
+    carroViendoPaAbajo: {fileID: 3416821957285865938, guid: 3b5f890221f3b6950a4820c33baf8f05, type: 3}
+    carroViendoPaArriba: {fileID: 6799510490616033220, guid: 221cd2a2e158101478d1e56c340ce806, type: 3}
+  multiplicadorVelocidad: 0
+  probabilidadDeAparecer: 0.19

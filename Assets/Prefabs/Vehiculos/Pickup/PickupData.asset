@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ec5d06d5c309c60894537a8b03f266d, type: 3}
+  m_Name: PickupData
+  m_EditorClassIdentifier: Assembly-CSharp::VehiculoData
+  nombreCarro: Pickup Data
+  tipoCarroVehiculo: 0
+  spritesPorColores:
+  - color: 0
+    carroViendoPaAbajo: {fileID: 607815216199650519, guid: ba6dffff0e98005b0ac0f224e5677e8e, type: 3}
+    carroViendoPaArriba: {fileID: -8769111743594911655, guid: 3e6b180530b5265479e14ea07a1da202, type: 3}
+  - color: 1
+    carroViendoPaAbajo: {fileID: -9177960713057805026, guid: 68a9686a035014c709785fa2824ef129, type: 3}
+    carroViendoPaArriba: {fileID: -7893818425686109302, guid: f134870fa1c86cf47bb1306ce9876324, type: 3}
+  - color: 2
+    carroViendoPaAbajo: {fileID: 5110871067894192384, guid: 4c23367fd9d7263d0b5524499dc8b4d6, type: 3}
+    carroViendoPaArriba: {fileID: 7686498616343698471, guid: 3d2062572faba9f68b1b19d352d8d3c4, type: 3}
+  - color: 3
+    carroViendoPaAbajo: {fileID: -4011225332988124569, guid: 702017752c85cbd13b326aa2a2e2c453, type: 3}
+    carroViendoPaArriba: {fileID: 5953507339890832686, guid: 7e311e4cb1c8ad4538ca1beb61fea865, type: 3}
+  - color: 4
+    carroViendoPaAbajo: {fileID: 5110871067894192384, guid: 4f124d7fd3800eb4fb2560dbf442837e, type: 3}
+    carroViendoPaArriba: {fileID: 7686498616343698471, guid: d523860666cfcbf6ea6079c40081af7a, type: 3}
+  - color: 5
+    carroViendoPaAbajo: {fileID: 0}
+    carroViendoPaArriba: {fileID: 0}
+  - color: 6
+    carroViendoPaAbajo: {fileID: 0}
+    carroViendoPaArriba: {fileID: 0}
+  - color: 7
+    carroViendoPaAbajo: {fileID: 0}
+    carroViendoPaArriba: {fileID: 0}
+  multiplicadorVelocidad: 0
+  probabilidadDeAparecer: 0
