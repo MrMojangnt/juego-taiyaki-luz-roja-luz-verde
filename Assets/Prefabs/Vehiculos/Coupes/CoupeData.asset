@@ -39,3 +39,5 @@ MonoBehaviour:
   - color: 7
     carroViendoPaAbajo: {fileID: -8944182259521213363, guid: 7ecfb0da291449a0a9fd5254b69f6e86, type: 3}
     carroViendoPaArriba: {fileID: 4244012854329951932, guid: beda2c9e7e0d1ad1f8aca4f7c325fb63, type: 3}
+  multiplicadorVelocidad: 1.15
+  probabilidadDeAparecer: 0.75

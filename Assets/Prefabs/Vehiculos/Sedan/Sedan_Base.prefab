@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1443474515928257466}
   - component: {fileID: 2890976288519529608}
   - component: {fileID: 6743452893510856934}
+  - component: {fileID: 6881362135670112366}
   m_Layer: 0
   m_Name: Sedan_Base
   m_TagString: Untagged
@@ -167,3 +168,22 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &6881362135670112366
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9017398034880227989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58514feef4b38d32f83561181aa1ec9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VehiculoController
+  datosDelVehiculo: {fileID: 11400000, guid: 2fea098ce74e7442a8f96ae7e078b066, type: 2}
+  tipoVehiculo: 2
+  colorActual: 0
+  direccionY: 1
+  velocidadInicial: 0
+  spriteRenderer: {fileID: 1443474515928257466}
+  vehiculoDetenido: 0

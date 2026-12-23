@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1892693064716968721}
   - component: {fileID: 5485210648941894620}
   - component: {fileID: 4878067130836076345}
+  - component: {fileID: 278225731553124998}
   m_Layer: 0
   m_Name: Pickup_Base
   m_TagString: Untagged
@@ -167,3 +168,22 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &278225731553124998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2675983762777444278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58514feef4b38d32f83561181aa1ec9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VehiculoController
+  datosDelVehiculo: {fileID: 11400000, guid: 437b50bdf3436a1ef903023a8522a808, type: 2}
+  tipoVehiculo: 7
+  colorActual: 0
+  direccionY: 1
+  velocidadInicial: 0
+  spriteRenderer: {fileID: 1892693064716968721}
+  vehiculoDetenido: 0

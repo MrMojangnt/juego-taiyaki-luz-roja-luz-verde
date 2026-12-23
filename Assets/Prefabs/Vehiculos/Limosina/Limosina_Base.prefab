@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1267178430281549289}
   - component: {fileID: 3087616447492118014}
   - component: {fileID: 7863389291974281702}
+  - component: {fileID: 7740415355994044340}
   m_Layer: 0
   m_Name: Limosina_Base
   m_TagString: Untagged
@@ -167,3 +168,22 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &7740415355994044340
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9112469620820913366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58514feef4b38d32f83561181aa1ec9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VehiculoController
+  datosDelVehiculo: {fileID: 11400000, guid: 44b02f75c6c29acff8bfa3b0042514b0, type: 2}
+  tipoVehiculo: 6
+  colorActual: 0
+  direccionY: 1
+  velocidadInicial: 0
+  spriteRenderer: {fileID: 1267178430281549289}
+  vehiculoDetenido: 0

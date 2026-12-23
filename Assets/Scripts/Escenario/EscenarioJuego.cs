@@ -41,10 +41,10 @@ public class EscenarioJuego : MonoBehaviour
         canvasMenuMuerte.enabled = false;
         PanelMuerteAbierto = false;
 
-        canvasHUD.enabled = false;
+        canvasHUD.enabled = true;
         canvasBackground.enabled = true;
 
-        posRespawn = new Vector2(-6.402f, 0.293f);
+        posRespawn = new Vector2(-7.165f, -0.871f);
 
         jugadorObject.transform.position = posRespawn;
         posJugador = posRespawn;

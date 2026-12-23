@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 136042180888216729}
   - component: {fileID: 1170851338450570127}
   - component: {fileID: 6545432846659051697}
+  - component: {fileID: 7805003155892799162}
   m_Layer: 0
   m_Name: Taxi_Base
   m_TagString: Untagged
@@ -167,3 +168,22 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &7805003155892799162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4919265659167586851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58514feef4b38d32f83561181aa1ec9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VehiculoController
+  datosDelVehiculo: {fileID: 11400000, guid: d111f0410186a71119b0a2cf01a7e246, type: 2}
+  tipoVehiculo: 3
+  colorActual: 8
+  direccionY: 1
+  velocidadInicial: 0
+  spriteRenderer: {fileID: 136042180888216729}
+  vehiculoDetenido: 0

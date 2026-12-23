@@ -25,6 +25,11 @@ public class VehiculoController : MonoBehaviour
             return;
         }
 
+        if(spriteRenderer == null)
+        {
+            spriteRenderer = GetComponent<SpriteRenderer>();
+        }
+
         if (spriteRenderer == null)
         {
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
