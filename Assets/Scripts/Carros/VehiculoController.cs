@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class VehiculoController : MonoBehaviour
 {
@@ -11,6 +10,7 @@ public class VehiculoController : MonoBehaviour
     [SerializeField] public float velocidadInicial;
 
     [SerializeField] private SpriteRenderer spriteRenderer;
+
 
     private Rigidbody2D rb;
     public bool vehiculoDetenido;
@@ -40,6 +40,8 @@ public class VehiculoController : MonoBehaviour
             Debug.LogError($"{name} no tiene asignado un spriteRenderer");
             return;
         }
+
+        velocidadInicial = 2f;
     }
 
     private void FixedUpdate()
@@ -52,6 +54,12 @@ public class VehiculoController : MonoBehaviour
         if(vehiculoDetenido == true)
         {
             rb.linearVelocity = Vector2.zero;
+            return; 
+        }
+
+        if(Player.isAlive == false)
+        {
+            Destroy(gameObject);
         }
 
         float velocidadDireccionada = velocidadInicial * direccionY;

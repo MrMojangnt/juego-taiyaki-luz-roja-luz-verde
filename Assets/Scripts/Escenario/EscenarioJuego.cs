@@ -228,7 +228,8 @@ public class EscenarioJuego : MonoBehaviour
     public void ActivarPanelMuerte()
     {
         if (PanelMuerteAbierto == true) return;
-
+        
+        Player.isAlive = false;
         jugadorObject.SetActive(false);
         PanelMuerteAbierto = true;
         canvasMenuMuerte.enabled = true;

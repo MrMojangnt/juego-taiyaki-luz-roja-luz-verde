@@ -9,7 +9,7 @@ public class Player : MonoBehaviour
     public Vector2 posRespawn = new Vector2(-7.165f, -0.871f);
 
     [SerializeField] public Transform jugadorVisual;
-    public bool isAlive;//alch las variables en ingles suenan mejor
+    public static bool isAlive;//alch las variables en ingles suenan mejor
 
     public bool ModoInvertido = false; //es para despues para que por cierto item se le inviertan los controles
 
@@ -17,6 +17,7 @@ public class Player : MonoBehaviour
 
     private void Start()
     {
+        isAlive = true;
         velocidad = 5f;
     }
 
