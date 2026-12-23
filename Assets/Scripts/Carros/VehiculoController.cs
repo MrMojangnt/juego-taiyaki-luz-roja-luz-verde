@@ -1,10 +1,108 @@
+using System.Data.Common;
 using UnityEngine;
-using System;
-using System.Collections.Generic;
 
 public class VehiculoController : MonoBehaviour
 {
-    
-    [SerializeField] public TipoCarro tipoVehiculo;
+    [SerializeField] private VehiculoData datosDelVehiculo;
+    [SerializeField] private TipoCarro tipoVehiculo;
+    [SerializeField] private Colores colorActual = Colores.Black;
+    [SerializeField] private int direccionY = 1; //1 pa arriba, -1 pa abajo
+
+    [SerializeField] public float velocidadInicial;
+
+    [SerializeField] private SpriteRenderer spriteRenderer;
+
+    private Rigidbody2D rb;
+    public bool vehiculoDetenido;
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+
+        if (rb == null)
+        {
+            Debug.LogError($"No tiene asignado un rigidbody2D el {name}");
+            return;
+        }
+
+        if (spriteRenderer == null)
+        {
+            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        }
+
+        if (spriteRenderer == null)
+        {
+            Debug.LogError($"{name} no tiene asignado un spriteRenderer");
+            return;
+        }
+    }
+
+    public void InicializarVehiculoData(VehiculoData nuevosDatosDelVehiculo, Colores nuevoColor, int nuevaDireccionY, float nuevaVelocidadInicial)
+    {
+        datosDelVehiculo = nuevosDatosDelVehiculo;
+        colorActual = nuevoColor;
+
+        if (nuevaDireccionY >= 0)
+        {
+            direccionY = 1;
+        }
+        else
+        {
+            direccionY = -1;
+        }
+
+        velocidadInicial = nuevaVelocidadInicial * datosDelVehiculo.multiplicadorVelocidad;
+        vehiculoDetenido = false;
+
+        SetearDatos();
+    }
+
+    public void SetearDatos()
+    {
+        if (datosDelVehiculo == null || spriteRenderer == null)
+        {
+            return;
+        }
+
+        Sprite spriteDireccionado = InicializarSprite(datosDelVehiculo, colorActual, direccionY);
+
+        if (spriteDireccionado != null)
+        {
+            spriteRenderer.sprite = spriteDireccionado;
+        }
+        else
+        {
+            Debug.LogError($"No hay sprites dentro del {datosDelVehiculo}");
+        }
+    }
+
+    public static Sprite InicializarSprite(VehiculoData datoVehiculo, Colores color, int direccion)
+    {
+        if(datoVehiculo.spritesPorColores == null)
+        {
+            return null;
+        }
+
+        for(int i = 0; i < datoVehiculo.spritesPorColores.Length; i++)
+        {
+            SpritesPorColor spawn = datoVehiculo.spritesPorColores[i];
+            if(spawn.color != color)
+            {
+                continue;
+            }
+
+            if(direccion >= 0 && spawn.carroViendoPaArriba != null)
+            {
+                return spawn.carroViendoPaArriba;
+            }
+
+            if(direccion < 0 && spawn.carroViendoPaAbajo != null)
+            {
+                return spawn.carroViendoPaAbajo;
+            }
+        }
+
+        return null;
+    }
 
 }
