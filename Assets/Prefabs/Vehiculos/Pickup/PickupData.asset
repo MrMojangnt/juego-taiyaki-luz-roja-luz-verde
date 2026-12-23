@@ -31,13 +31,13 @@ MonoBehaviour:
     carroViendoPaAbajo: {fileID: 5110871067894192384, guid: 4f124d7fd3800eb4fb2560dbf442837e, type: 3}
     carroViendoPaArriba: {fileID: 7686498616343698471, guid: d523860666cfcbf6ea6079c40081af7a, type: 3}
   - color: 5
-    carroViendoPaAbajo: {fileID: 0}
-    carroViendoPaArriba: {fileID: 0}
+    carroViendoPaAbajo: {fileID: 7466481542802879038, guid: f08629be5590e85ed9e53e3e5f36baaa, type: 3}
+    carroViendoPaArriba: {fileID: -8428652209158356890, guid: 7fc38d4f814708340aca7b1b93e5dbaf, type: 3}
   - color: 6
-    carroViendoPaAbajo: {fileID: 0}
-    carroViendoPaArriba: {fileID: 0}
+    carroViendoPaAbajo: {fileID: 7211900185380359735, guid: 8b0077974a8291f779dfab51f3c1e12a, type: 3}
+    carroViendoPaArriba: {fileID: -1911320845520544638, guid: 98af5249ecd027d16acc26c0bf67e2f8, type: 3}
   - color: 7
-    carroViendoPaAbajo: {fileID: 0}
-    carroViendoPaArriba: {fileID: 0}
+    carroViendoPaAbajo: {fileID: -595648369306515566, guid: 5049e03415e7d26e3b2d09e3a43cc5a6, type: 3}
+    carroViendoPaArriba: {fileID: 5904104620883939075, guid: 1849060b99f5328f88a2d4a70a3bc293, type: 3}
   multiplicadorVelocidad: 0
-  probabilidadDeAparecer: 0
+  probabilidadDeAparecer: 0.7

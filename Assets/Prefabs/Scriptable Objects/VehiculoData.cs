@@ -24,6 +24,8 @@ public enum TipoCarro
     SUV,
     Limosina,
     Pickup,
+    Wagon,
+    BoxTruck,
 }
 
 [Serializable]
