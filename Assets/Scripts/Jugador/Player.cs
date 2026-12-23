@@ -6,6 +6,8 @@ public class Player : MonoBehaviour
     public int vidaActual;
     public const int vidaMaxima = 3;
 
+    public Vector2 posRespawn = new Vector2(-6.402f, 0.293f);
+
     [SerializeField] public Transform jugadorVisual;
     public bool isAlive;//alch las variables en ingles suenan mejor
 

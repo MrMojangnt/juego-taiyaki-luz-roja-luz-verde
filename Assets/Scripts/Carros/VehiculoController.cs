@@ -1,5 +1,5 @@
-using System.Data.Common;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class VehiculoController : MonoBehaviour
 {
@@ -37,10 +37,22 @@ public class VehiculoController : MonoBehaviour
         }
     }
 
+    private void FixedUpdate()
+    {
+        if (rb == null)
+        {
+            return;
+        }
+
+        float velocidadDireccionada = velocidadInicial * direccionY;
+        rb.linearVelocity = new Vector2(0f, velocidadDireccionada);
+    }
+
     public void InicializarVehiculoData(VehiculoData nuevosDatosDelVehiculo, Colores nuevoColor, int nuevaDireccionY, float nuevaVelocidadInicial)
     {
         datosDelVehiculo = nuevosDatosDelVehiculo;
         colorActual = nuevoColor;
+        tipoVehiculo = datosDelVehiculo.tipoCarroVehiculo;
 
         if (nuevaDireccionY >= 0)
         {
@@ -103,6 +115,72 @@ public class VehiculoController : MonoBehaviour
         }
 
         return null;
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if(collision.collider.CompareTag("Player") == true)
+        {
+            vehiculoDetenido = true;
+            rb.linearVelocity = Vector2.zero;
+            OnCollisionPlayer(collision);
+            return;
+        }
+
+        if(collision.collider.TryGetComponent<VehiculoController>(out _))
+        {
+            vehiculoDetenido = true;
+            rb.linearVelocity = Vector2.zero;
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.collider.TryGetComponent<VehiculoController>(out _))
+        {
+            vehiculoDetenido = false;
+        }
+    }
+
+    private void OnCollisionPlayer(Collision2D collision)
+    {
+        var jugadorScript = ObtenerJugadorScript(collision.gameObject);
+
+        if(jugadorScript.vidaActual > 1)
+        {
+            jugadorScript.vidaActual--;
+            jugadorScript.transform.position = jugadorScript.posRespawn;
+        }
+        else
+        {
+            jugadorScript.vidaActual--;
+            jugadorScript.Morir();
+        }
+    }
+
+    private Player ObtenerJugadorScript(GameObject jugadorObject)
+    {
+        if(jugadorObject == null) return null;
+
+        var jugadorScript = jugadorObject.GetComponent<Player>();
+
+        if(jugadorScript == null)
+        {
+            jugadorScript = jugadorObject.GetComponentInChildren<Player>();
+        }
+
+        if(jugadorScript == null)
+        {
+            jugadorScript = jugadorObject.GetComponentInParent<Player>();
+        }
+
+        if(jugadorScript == null)
+        {
+            Debug.LogError($"{jugadorObject} no tiene asignado un PlayerScript");
+            return null;
+        }
+
+        return jugadorScript;
     }
 
 }

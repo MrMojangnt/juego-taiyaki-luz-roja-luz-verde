@@ -12,8 +12,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ec5d06d5c309c60894537a8b03f266d, type: 3}
   m_Name: BoxTruckData
   m_EditorClassIdentifier: Assembly-CSharp::VehiculoData
-  nombreCarro: 
-  tipoCarroVehiculo: 0
-  spritesPorColores: []
+  nombreCarro: Box Truck Data
+  tipoCarroVehiculo: 9
+  spritesPorColores:
+  - color: 0
+    carroViendoPaAbajo: {fileID: 4528317247074945354, guid: 228a010c6cf2a8dc89ec57e431897ab2, type: 3}
+    carroViendoPaArriba: {fileID: 5129959580533195485, guid: 5c845c8a8f67f379fa44bfc0fafe1818, type: 3}
+  - color: 1
+    carroViendoPaAbajo: {fileID: 6768236882059112986, guid: ef44581dc0f443e7594824577f773cb3, type: 3}
+    carroViendoPaArriba: {fileID: 2831949186507582748, guid: ebe17fcf837df11118f980a81748c24b, type: 3}
+  - color: 2
+    carroViendoPaAbajo: {fileID: -504155319798965559, guid: 4ae229f765d12dc2b8a9c370f14c528d, type: 3}
+    carroViendoPaArriba: {fileID: 2729157685637254585, guid: d8ff88668b49eb36f8d88e92de1331be, type: 3}
+  - color: 3
+    carroViendoPaAbajo: {fileID: 6720564419855627175, guid: 74721af7b317a7e4fbf649c122b913ce, type: 3}
+    carroViendoPaArriba: {fileID: -5654572913135500818, guid: 8de0b1f4d4921d31890d50cb525aba5e, type: 3}
+  - color: 4
+    carroViendoPaAbajo: {fileID: 5844291772382862250, guid: e6db2ba48f3fa1670938aeb963ec599c, type: 3}
+    carroViendoPaArriba: {fileID: 4278789904246739312, guid: 6308f3d4d7d5c574e9dc7d1c15f0a185, type: 3}
+  - color: 5
+    carroViendoPaAbajo: {fileID: 3694430068897454906, guid: c826e35ca00f1ff83a9d4500e49e733f, type: 3}
+    carroViendoPaArriba: {fileID: 2718901294796204748, guid: 34cc3f379a9370716bb4487844a7063b, type: 3}
+  - color: 6
+    carroViendoPaAbajo: {fileID: -6366339355773628739, guid: 7b5c5cb6946d55c0bacf96ab62622701, type: 3}
+    carroViendoPaArriba: {fileID: 4324592167706469496, guid: b426b5c8cc5432ac0b531729b59be0d3, type: 3}
+  - color: 7
+    carroViendoPaAbajo: {fileID: -4369906774494549756, guid: cb9454e27e7be820685f7f8a4eb20121, type: 3}
+    carroViendoPaArriba: {fileID: -8798333609867989048, guid: 41d8be4413ec345eaa8fdde6e529a322, type: 3}
   multiplicadorVelocidad: 0
-  probabilidadDeAparecer: 0
+  probabilidadDeAparecer: 0.4

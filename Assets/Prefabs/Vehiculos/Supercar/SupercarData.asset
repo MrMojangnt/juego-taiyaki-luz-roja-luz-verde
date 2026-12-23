@@ -40,3 +40,4 @@ MonoBehaviour:
     carroViendoPaAbajo: {fileID: 9024760848638065929, guid: 8f8819c953c0b76bb91b5c6e56f68999, type: 3}
     carroViendoPaArriba: {fileID: -5105200595573298129, guid: eb0080b28c4285f208292599eebe91f5, type: 3}
   multiplicadorVelocidad: 1.5
+  probabilidadDeAparecer: 0.3
