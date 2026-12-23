@@ -121,12 +121,12 @@ public class VehiculoSpawner : MonoBehaviour
         for (int i = 0; i < catalogoDeVehiculos.Length; i++)
         {
             VehiculoStruct vehiculo = catalogoDeVehiculos[i];
-            if(vehiculo.datosDelVehiculo == null || vehiculo.prefabVehiculo == null) continue;
+            if (vehiculo.datosDelVehiculo == null || vehiculo.prefabVehiculo == null) continue;
 
-            if(vehiculo.datosDelVehiculo.probabilidadDeAparecer <= 0f) continue;
+            if (vehiculo.datosDelVehiculo.probabilidadDeAparecer <= 0f) continue;
 
             valorAcumulado += vehiculo.datosDelVehiculo.probabilidadDeAparecer;
-            if(tirada <= valorAcumulado)
+            if (tirada <= valorAcumulado)
             {
                 return vehiculo;
             }
@@ -139,11 +139,6 @@ public class VehiculoSpawner : MonoBehaviour
     {
         List<Colores> coloresDisponibles = new List<Colores>();
 
-        if(coloresDisponibles.Count == 0)
-        {
-            Debug.LogError($"{datosVehiculo} no tiene colores asignados");
-            return Colores.Black;
-        }
 
         for (int i = 0; i < datosVehiculo.spritesPorColores.Length; i++)
         {
@@ -153,6 +148,12 @@ public class VehiculoSpawner : MonoBehaviour
             {
                 coloresDisponibles.Add(colorActual.color);
             }
+        }
+
+        if (coloresDisponibles.Count == 0)
+        {
+            Debug.LogError($"{datosVehiculo} no tiene colores asignados");
+            return Colores.Black;
         }
 
         int indice = UnityEngine.Random.Range(0, coloresDisponibles.Count);
