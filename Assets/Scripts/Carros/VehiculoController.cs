@@ -44,6 +44,11 @@ public class VehiculoController : MonoBehaviour
             return;
         }
 
+        if(vehiculoDetenido == true)
+        {
+            rb.linearVelocity = Vector2.zero;
+        }
+
         float velocidadDireccionada = velocidadInicial * direccionY;
         rb.linearVelocity = new Vector2(0f, velocidadDireccionada);
     }
