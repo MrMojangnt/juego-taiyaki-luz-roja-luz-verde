@@ -14,7 +14,6 @@ public enum Estados
 
 public class EscenarioController : MonoBehaviour
 {
-    public SemaforoController semaforoController;
     public GameObject Escenario;
     public Estados estadoActual;
     public Canvas[] escenariosCanvas;
@@ -153,12 +152,14 @@ public class EscenarioController : MonoBehaviour
             case Estados.MenuPrincipal:
                 estadoActual = Estados.MenuPrincipal;
                 Time.timeScale = 1f;
+                escenarioJuego.semaforoControllerScript.jugando = false;
                 escenarioJuego.objetoPadre.SetActive(false);
                 escenarioJuego.jugadorObject.SetActive(false);
                 ActivarMenuPrincipal();
                 break;
             case Estados.Jugando:
                 estadoActual = Estados.Jugando;
+                escenarioJuego.semaforoControllerScript.jugando = true;
                 escenarioJuego.objetoPadre.SetActive(true);
                 Time.timeScale = 1f;
                 ActivarMenuJuego();//lol ni es un menu pero bueno
@@ -171,6 +172,7 @@ public class EscenarioController : MonoBehaviour
             case Estados.Configuracion:
                 estadoActual = Estados.Configuracion;
                 Time.timeScale = 1f;
+                escenarioJuego.semaforoControllerScript.jugando = false;
                 escenarioJuego.objetoPadre.SetActive(false);
                 escenarioJuego.jugadorObject.SetActive(false);
                 ActivarMenuConfiguracion();
@@ -204,9 +206,15 @@ public class EscenarioController : MonoBehaviour
         estadoActual = Estados.Jugando;
         panelPausaAbierto = false;
 
+        if(Player.isAlive == false)
+        {
+            escenarioJuego.Respawnear();
+        }
+
         MyUtilities.DesactivarCanvas(gameObject);
 
         escenarioJuegoObject.SetActive(true);
+        escenarioJuego.semaforoObject.SetActive(true);
         escenarioJuego.canvasHUD.enabled = true;
         escenarioJuego.canvasBackground.enabled = true;
         escenarioJuego.vehiculoSpawnerAbajo.enabled = true;
@@ -330,6 +338,8 @@ public class EscenarioController : MonoBehaviour
         {
             panelPausaAbierto = false;
             escenarioJuego.EliminarCarros();
+            escenarioJuego.semaforoControllerScript.jugando = false;
+            escenarioJuego.semaforoObject.SetActive(false);
             CambiarEstadoConFade(transicionControllerScript, Estados.MenuPrincipal);
         });
         textoBotonSalirAlMenuPrincipalPausa.text = "Salir";

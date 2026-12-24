@@ -6,11 +6,13 @@ public class EscenarioJuego : MonoBehaviour
 {
     public GameObject objetoPadre;
     [SerializeField] public GameObject jugadorObject;
-    
+
     [Header("Referencias Importantes")]
     [SerializeField] public TransicionController transicionControllerScript;
     [SerializeField] public EscenarioController escenarioControllerScript;
     [SerializeField] public Player jugadorScript;
+    [SerializeField] public GameObject semaforoObject;
+    [SerializeField] public SemaforoController semaforoControllerScript;
 
     [Header("Posiciones del jugador")]
     private Vector2 posRespawn;
@@ -32,7 +34,7 @@ public class EscenarioJuego : MonoBehaviour
     [SerializeField] public TMP_Text TituloPanelMuerte;
     [SerializeField] public Button botonRestart;//sera un icono de flecha sin txto
     [SerializeField] public Button botonSalirAMenuPrincipal;//sera una casita sin texto
-    
+
     private int ultimaVida = -1;
 
     [Header("Vehiculos")]//estas tienen que ser puestas si o si dede unity
@@ -46,6 +48,8 @@ public class EscenarioJuego : MonoBehaviour
         canvasMenuMuerte.enabled = false;
         PanelMuerteAbierto = false;
 
+        
+        semaforoObject.SetActive(false);
         canvasHUD.enabled = true;
         canvasBackground.enabled = true;
 
@@ -69,7 +73,7 @@ public class EscenarioJuego : MonoBehaviour
             SetearCorazones(false);
         }
 
-        if(PanelMuerteAbierto == true)
+        if (PanelMuerteAbierto == true)
         {
             vehiculoSpawnerAbajo.enabled = false;
             vehiculoSpawnerAbajo.enabled = false;
@@ -126,13 +130,13 @@ public class EscenarioJuego : MonoBehaviour
             return false;
         }
 
-        if(canvasBackground == null)
+        if (canvasBackground == null)
         {
             Debug.LogError("No hay mapa en escenario juego");
             return false;
         }
 
-        if(canvasHUD == null)
+        if (canvasHUD == null)
         {
             Debug.LogError("No hay canvas HUD en escenario Juego");
             return false;
@@ -144,10 +148,21 @@ public class EscenarioJuego : MonoBehaviour
             return false;
         }
 
-        if(vehiculoSpawnerAbajo == null || vehiculoSpawnerArriba == null)
+        if (vehiculoSpawnerAbajo == null || vehiculoSpawnerArriba == null)
         {
             Debug.LogError($"Hace falta poner el script de vehiculospawner en {name}");
             return false;
+        }
+
+        if (semaforoControllerScript == null)
+        {
+            Debug.LogError($"No hay semaforoController asignado en {name}");
+            return false;
+        }
+
+        if(semaforoControllerScript != null && semaforoObject == null)
+        {
+            semaforoObject = semaforoControllerScript.transform.gameObject;
         }
 
         return true;
@@ -246,7 +261,9 @@ public class EscenarioJuego : MonoBehaviour
     public void ActivarPanelMuerte()
     {
         if (PanelMuerteAbierto == true) return;
-        
+
+        EliminarCarros();
+        Time.timeScale = 0f;
         Player.isAlive = false;
         jugadorObject.SetActive(false);
         PanelMuerteAbierto = true;
@@ -266,14 +283,20 @@ public class EscenarioJuego : MonoBehaviour
 
         botonRestart.onClick.AddListener(() =>
         {
+            Time.timeScale = 1f;
             vehiculoSpawnerAbajo.enabled = true;
             vehiculoSpawnerArriba.enabled = true;
+            semaforoControllerScript.enabled = false;
+            semaforoControllerScript.enabled = true;
             Respawnear();
         });
 
         botonSalirAMenuPrincipal.onClick.AddListener(() =>
         {
+            Time.timeScale = 1f;
             EliminarCarros();
+            semaforoControllerScript.jugando = false;
+            semaforoObject.SetActive(false);
             PanelMuerteAbierto = false;
             canvasMenuMuerte.enabled = false;
             canvasHUD.enabled = false;
@@ -288,7 +311,7 @@ public class EscenarioJuego : MonoBehaviour
     {
         var carrosList = GameObject.FindGameObjectsWithTag("Vehiculo");
 
-        foreach(GameObject i in carrosList)
+        foreach (GameObject i in carrosList)
         {
             Destroy(i);
         }

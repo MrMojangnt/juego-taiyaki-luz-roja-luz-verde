@@ -1,6 +1,4 @@
-using System;
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public enum ColorLuz
@@ -37,6 +35,19 @@ public class SemaforoController : MonoBehaviour
 
     }
 
+    private void OnEnable()
+    {
+        if (VerificarVariables() == false) return;
+        if(jugando == true)
+        {
+            IniciarCiclo();
+        }
+    }
+
+    private void OnDisable()
+    {
+        DetenerCiclo();
+    }
 
     //manipulacion de los estados
     public void CambiarLuz(ColorLuz nuevaLuz)
@@ -47,13 +58,23 @@ public class SemaforoController : MonoBehaviour
 
     public void IniciarCiclo()
     {
+        DetenerCiclo();
         if (jugando == false) return;
         rutinaLuces = StartCoroutine(CicloSemaforo());
     }
 
+    public void DetenerCiclo()
+    {
+        if(rutinaLuces != null)
+        {
+            StopCoroutine(rutinaLuces);
+            rutinaLuces = null;
+        }
+    }
+
     private IEnumerator CicloSemaforo()
     {
-        while (true)
+        while (jugando == true)
         {
             CambiarLuz(ColorLuz.Verde);
             yield return new WaitForSeconds(duracionVerde);

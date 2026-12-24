@@ -19,7 +19,7 @@ public class Player : MonoBehaviour
     {
         isAlive = true;
         vidaActual = 3;
-        velocidad = 5f;
+        velocidad = 1f;
     }
 
     private void Update()
