@@ -152,6 +152,7 @@ public class EscenarioController : MonoBehaviour
         {
             case Estados.MenuPrincipal:
                 estadoActual = Estados.MenuPrincipal;
+                Time.timeScale = 1f;
                 escenarioJuego.objetoPadre.SetActive(false);
                 escenarioJuego.jugadorObject.SetActive(false);
                 ActivarMenuPrincipal();
@@ -159,14 +160,17 @@ public class EscenarioController : MonoBehaviour
             case Estados.Jugando:
                 estadoActual = Estados.Jugando;
                 escenarioJuego.objetoPadre.SetActive(true);
+                Time.timeScale = 1f;
                 ActivarMenuJuego();//lol ni es un menu pero bueno
                 break;
             case Estados.Pausa:
                 estadoActual = Estados.Pausa;
+                Time.timeScale = 0f;
                 ActivarMenuPausa();
                 break;
             case Estados.Configuracion:
                 estadoActual = Estados.Configuracion;
+                Time.timeScale = 1f;
                 escenarioJuego.objetoPadre.SetActive(false);
                 escenarioJuego.jugadorObject.SetActive(false);
                 ActivarMenuConfiguracion();
@@ -325,6 +329,7 @@ public class EscenarioController : MonoBehaviour
         botonSalirAlMenuPrincipalPausa.onClick.AddListener(() =>
         {
             panelPausaAbierto = false;
+            escenarioJuego.EliminarCarros();
             CambiarEstadoConFade(transicionControllerScript, Estados.MenuPrincipal);
         });
         textoBotonSalirAlMenuPrincipalPausa.text = "Salir";
