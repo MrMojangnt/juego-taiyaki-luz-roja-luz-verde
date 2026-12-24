@@ -13,7 +13,6 @@ public class VehiculoController : MonoBehaviour
 
 
     private Rigidbody2D rb;
-    public bool vehiculoDetenido;
 
     private void Awake()
     {
@@ -51,12 +50,6 @@ public class VehiculoController : MonoBehaviour
             return;
         }
 
-        if(vehiculoDetenido == true)
-        {
-            rb.linearVelocity = Vector2.zero;
-            return; 
-        }
-
         if(Player.isAlive == false)
         {
             Destroy(gameObject);
@@ -84,7 +77,6 @@ public class VehiculoController : MonoBehaviour
         }
 
         velocidadInicial = nuevaVelocidadInicial * datosDelVehiculo.multiplicadorVelocidad;
-        vehiculoDetenido = false;
 
         SetearDatos();
     }
@@ -139,31 +131,12 @@ public class VehiculoController : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-                Debug.Log($"Golpe por: {name} en {collision.gameObject.name}",this);
-
         if(collision.collider.CompareTag("Player") == true)
         {
-            vehiculoDetenido = true;
-            rb.linearVelocity = Vector2.zero;
             OnCollisionPlayer(collision);
             return;
         }
-
-        if(collision.collider.TryGetComponent<VehiculoController>(out _))
-        {
-            vehiculoDetenido = true;
-            rb.linearVelocity = Vector2.zero;
-        }
     }
-
-    private void OnCollisionExit2D(Collision2D collision)
-    {
-        if (collision.collider.TryGetComponent<VehiculoController>(out _))
-        {
-            vehiculoDetenido = false;
-        }
-    }
-
     private void OnCollisionPlayer(Collision2D collision)
     {
         var jugadorScript = ObtenerJugadorScript(collision.gameObject);

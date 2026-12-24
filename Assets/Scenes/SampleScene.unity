@@ -1042,7 +1042,7 @@ Transform:
   m_GameObject: {fileID: 142636781}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -8.31, y: -0.76, z: 0}
+  m_LocalPosition: {x: -7.7, y: -0.7, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1062,7 +1062,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   vidaActual: 3
-  posRespawn: {x: -8.31, y: -0.76}
+  posRespawn: {x: -7.7, y: -0.7}
   jugadorVisual: {fileID: 934605486}
   ModoInvertido: 0
   velocidad: 0
@@ -2556,7 +2556,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -314.5, y: 163}
+  m_AnchoredPosition: {x: -314.5, y: 178.7}
   m_SizeDelta: {x: 170.01, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &683554027
@@ -7428,7 +7428,7 @@ Transform:
   m_GameObject: {fileID: 2098051242}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.9996674, w: -0.025789874}
-  m_LocalPosition: {x: -8.19, y: -0.06914258, z: 0}
+  m_LocalPosition: {x: -7.52, y: -0.14, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7484,8 +7484,8 @@ PolygonCollider2D:
       - {x: -0.9566214, y: 0.003763631}
       - {x: -1.5630051, y: 0.017741665}
       - {x: -1.7759961, y: 0.72779924}
-      - {x: -3.0450807, y: 0.8238025}
-      - {x: -3.2591906, y: -2.8614025}
+      - {x: -2.888435, y: 0.8530051}
+      - {x: -3.0890384, y: -2.8775098}
       - {x: -2.6935616, y: -2.8417137}
       - {x: 0.68733263, y: -3.0679023}
       - {x: 0.89396924, y: 0.65995556}
