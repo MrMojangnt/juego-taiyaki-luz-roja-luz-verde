@@ -41,7 +41,7 @@ public class VehiculoController : MonoBehaviour
             return;
         }
 
-        velocidadInicial = 2f;
+        velocidadInicial = 4f;
     }
 
     private void FixedUpdate()
@@ -61,9 +61,11 @@ public class VehiculoController : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        Debug.Log(rb.linearVelocity);
 
         float velocidadDireccionada = velocidadInicial * direccionY;
         rb.linearVelocity = new Vector2(0f, velocidadDireccionada);
+        Debug.Log(rb.linearVelocity);
     }
 
     public void InicializarVehiculoData(VehiculoData nuevosDatosDelVehiculo, Colores nuevoColor, int nuevaDireccionY, float nuevaVelocidadInicial)

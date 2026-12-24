@@ -184,6 +184,6 @@ MonoBehaviour:
   tipoVehiculo: 7
   colorActual: 0
   direccionY: 1
-  velocidadInicial: 0
+  velocidadInicial: 4
   spriteRenderer: {fileID: 1892693064716968721}
   vehiculoDetenido: 0
