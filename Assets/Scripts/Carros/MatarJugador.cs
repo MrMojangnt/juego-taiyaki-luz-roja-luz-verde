@@ -1,19 +1,12 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Collider2D))]
 public class IgnorarVehiculoCollider : MonoBehaviour
 {
-    [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Collider2D colider;
 
     private void Awake()
     {
-        if (rb == null)
-        {
-            rb = GetComponent<Rigidbody2D>();
-        }
-
         if (colider == null)
         {
             colider = GetComponent<Collider2D>();
@@ -24,12 +17,13 @@ public class IgnorarVehiculoCollider : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)//lol no es collision pero igual
     {
+        Debug.Log($"Golpe por: {name} en {collision.name}", this);
         if (collision.CompareTag("Vehiculo") == true)
         {
             return;
         }
 
-        if(collision.CompareTag("Player") == true)
+        if (collision.CompareTag("Player") == true)
         {
             MatarJugador(collision.gameObject);
         }

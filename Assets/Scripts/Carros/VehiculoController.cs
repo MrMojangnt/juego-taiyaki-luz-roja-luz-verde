@@ -139,6 +139,8 @@ public class VehiculoController : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+                Debug.Log($"Golpe por: {name} en {collision.gameObject.name}",this);
+
         if(collision.collider.CompareTag("Player") == true)
         {
             vehiculoDetenido = true;

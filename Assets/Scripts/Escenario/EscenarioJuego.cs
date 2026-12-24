@@ -44,7 +44,7 @@ public class EscenarioJuego : MonoBehaviour
         canvasHUD.enabled = true;
         canvasBackground.enabled = true;
 
-        posRespawn = new Vector2(-7.165f, -0.871f);
+        posRespawn = new Vector2(-8.31f, -0.76f);
 
         jugadorObject.transform.position = posRespawn;
         posJugador = posRespawn;
