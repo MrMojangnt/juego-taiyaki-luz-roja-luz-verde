@@ -202,5 +202,4 @@ public class VehiculoController : MonoBehaviour
 
         return jugadorScript;
     }
-
 }

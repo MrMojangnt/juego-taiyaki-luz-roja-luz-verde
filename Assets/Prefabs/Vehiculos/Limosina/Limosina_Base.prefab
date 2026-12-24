@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 7740415355994044340}
   m_Layer: 0
   m_Name: Limosina_Base
-  m_TagString: Untagged
+  m_TagString: Vehiculo
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
