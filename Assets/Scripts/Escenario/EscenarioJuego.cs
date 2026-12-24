@@ -32,8 +32,13 @@ public class EscenarioJuego : MonoBehaviour
     [SerializeField] public TMP_Text TituloPanelMuerte;
     [SerializeField] public Button botonRestart;//sera un icono de flecha sin txto
     [SerializeField] public Button botonSalirAMenuPrincipal;//sera una casita sin texto
+    
+    private int ultimaVida = -1;
 
-    private int ultimaVida = -1; //cambiar nombre después
+    [Header("Vehiculos")]//estas tienen que ser puestas si o si dede unity
+    [SerializeField] public VehiculoSpawner vehiculoSpawnerArriba;
+    [SerializeField] public VehiculoSpawner vehiculoSpawnerAbajo;
+
     private void Start()
     {
         if (InicializarVariables() == false) return;
@@ -62,6 +67,12 @@ public class EscenarioJuego : MonoBehaviour
         if (jugadorScript.vidaActual != ultimaVida)
         {
             SetearCorazones(false);
+        }
+
+        if(PanelMuerteAbierto == true)
+        {
+            vehiculoSpawnerAbajo.enabled = false;
+            vehiculoSpawnerAbajo.enabled = false;
         }
 
         Verificar0VidasJugador();
@@ -130,6 +141,12 @@ public class EscenarioJuego : MonoBehaviour
         if (corazones == null || corazones.Length == 0 || corazones.Length > Player.vidaMaxima)
         {
             Debug.LogError("Las imagenes de los corazones no están puestos o hay más de 3");
+            return false;
+        }
+
+        if(vehiculoSpawnerAbajo == null || vehiculoSpawnerArriba == null)
+        {
+            Debug.LogError($"Hace falta poner el script de vehiculospawner en {name}");
             return false;
         }
 
@@ -210,6 +227,7 @@ public class EscenarioJuego : MonoBehaviour
         }
 
         jugadorObject.SetActive(true);
+        Player.isAlive = true;
         jugadorScript.vidaActual = 3;
         jugadorScript.transform.position = posRespawn;
         jugadorScript.velocidad = 5f;
@@ -248,17 +266,32 @@ public class EscenarioJuego : MonoBehaviour
 
         botonRestart.onClick.AddListener(() =>
         {
+            vehiculoSpawnerAbajo.enabled = true;
+            vehiculoSpawnerArriba.enabled = true;
             Respawnear();
         });
 
         botonSalirAMenuPrincipal.onClick.AddListener(() =>
         {
+            EliminarCarros();
             PanelMuerteAbierto = false;
             canvasMenuMuerte.enabled = false;
             canvasHUD.enabled = false;
             canvasBackground.enabled = false;
+            vehiculoSpawnerAbajo.enabled = false;
+            vehiculoSpawnerAbajo.enabled = false;
             escenarioControllerScript.CambiarEstadoConFade(transicionControllerScript, Estados.MenuPrincipal, canvasMenuMuerte);
         });
+    }
+
+    public void EliminarCarros()
+    {
+        var carrosList = GameObject.FindGameObjectsWithTag("Vehiculo");
+
+        foreach(GameObject i in carrosList)
+        {
+            Destroy(i);
+        }
     }
 
 }

@@ -203,6 +203,10 @@ public class EscenarioController : MonoBehaviour
         MyUtilities.DesactivarCanvas(gameObject);
 
         escenarioJuegoObject.SetActive(true);
+        escenarioJuego.canvasHUD.enabled = true;
+        escenarioJuego.canvasBackground.enabled = true;
+        escenarioJuego.vehiculoSpawnerAbajo.enabled = true;
+        escenarioJuego.vehiculoSpawnerArriba.enabled = true;
         escenarioJuego.jugadorObject.SetActive(true);
         escenarioJuego.jugadorScript.velocidad = 5f;
     }

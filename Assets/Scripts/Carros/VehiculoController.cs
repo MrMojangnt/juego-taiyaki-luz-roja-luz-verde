@@ -50,10 +50,6 @@ public class VehiculoController : MonoBehaviour
             return;
         }
 
-        if(Player.isAlive == false)
-        {
-            Destroy(gameObject);
-        }
         Debug.Log(rb.linearVelocity);
 
         float velocidadDireccionada = velocidadInicial * direccionY;

@@ -1679,7 +1679,7 @@ MonoBehaviour:
   - puntoSpawn: {fileID: 2077173339}
     direccionY: 1
     velocidadInicial: 4
-  intervaloSpawn: 1
+  intervaloSpawn: 0.8
   variacionAleatoria: 0.35
 --- !u!212 &481967145
 SpriteRenderer:
@@ -6489,6 +6489,8 @@ MonoBehaviour:
   TituloPanelMuerte: {fileID: 17827862}
   botonRestart: {fileID: 952132820}
   botonSalirAMenuPrincipal: {fileID: 1682871859}
+  vehiculoSpawnerArriba: {fileID: 1953004554}
+  vehiculoSpawnerAbajo: {fileID: 481967144}
 --- !u!1 &1889846337
 GameObject:
   m_ObjectHideFlags: 0
@@ -7031,7 +7033,7 @@ MonoBehaviour:
   - puntoSpawn: {fileID: 671254464}
     direccionY: -1
     velocidadInicial: 4
-  intervaloSpawn: 1.4
+  intervaloSpawn: 0.8
   variacionAleatoria: 0.35
 --- !u!1 &1953812213
 GameObject:
