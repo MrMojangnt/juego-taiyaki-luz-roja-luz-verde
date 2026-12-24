@@ -9,6 +9,8 @@ TagManager:
   - Menu Pausa
   - Menu Muerte
   - in game
+  - Pared
+  - Vehiculo
   layers:
   - Default
   - TransparentFX

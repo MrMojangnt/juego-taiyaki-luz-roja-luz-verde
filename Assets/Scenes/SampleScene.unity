@@ -210,7 +210,7 @@ GameObject:
   - component: {fileID: 4007334}
   m_Layer: 0
   m_Name: Collider Pared Inferior
-  m_TagString: Untagged
+  m_TagString: Pared
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1809,9 +1809,11 @@ GameObject:
   m_Component:
   - component: {fileID: 515265727}
   - component: {fileID: 515265729}
+  - component: {fileID: 515265731}
+  - component: {fileID: 515265730}
   m_Layer: 0
   m_Name: Collider Pared Superior
-  m_TagString: Untagged
+  m_TagString: Pared
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1877,6 +1879,47 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 16.321201, y: 1.0271931}
   m_EdgeRadius: 0
+--- !u!114 &515265730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 515265726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ce9a7093ea058558a5c29a9fccec2c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IgnorarVehiculoCollider
+  rb: {fileID: 515265731}
+  colider: {fileID: 515265729}
+--- !u!50 &515265731
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 515265726}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &518605091
 GameObject:
   m_ObjectHideFlags: 0
@@ -6337,7 +6380,7 @@ Transform:
   m_GameObject: {fileID: 2098051242}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.9996674, w: -0.025789874}
-  m_LocalPosition: {x: -6.8649244, y: -0.06914258, z: 0}
+  m_LocalPosition: {x: -8.19, y: -0.06914258, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6389,15 +6432,15 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.24215914, y: 0.8110773}
-      - {x: -0.7280065, y: 0.18909259}
-      - {x: -1.3071597, y: 0.21738333}
-      - {x: -1.6572444, y: 0.88464236}
-      - {x: -2.6025543, y: 0.92929476}
-      - {x: -2.8053124, y: -3.5064929}
-      - {x: -2.5753987, y: -3.5070984}
-      - {x: 0.5341226, y: -3.6618795}
-      - {x: 0.7552802, y: 0.7659429}
+    - - {x: -0.5685707, y: 0.7359123}
+      - {x: -0.9566214, y: 0.003763631}
+      - {x: -1.5630051, y: 0.017741665}
+      - {x: -1.7759961, y: 0.72779924}
+      - {x: -3.0450807, y: 0.8238025}
+      - {x: -3.2591906, y: -2.8614025}
+      - {x: -2.6935616, y: -2.8417137}
+      - {x: 0.68733263, y: -3.0679023}
+      - {x: 0.89396924, y: 0.65995556}
   m_UseDelaunayMesh: 1
 --- !u!1 &2107837600
 GameObject:

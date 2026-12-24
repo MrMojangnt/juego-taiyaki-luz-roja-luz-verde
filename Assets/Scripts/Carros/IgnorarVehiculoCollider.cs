@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -20,29 +19,35 @@ public class IgnorarVehiculoCollider : MonoBehaviour
             colider = GetComponent<Collider2D>();
         }
 
-        colider.isTrigger = false;
+        colider.isTrigger = true;
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)//lol no es collision pero igual
     {
-        if (collision == null)
+        if (collision.CompareTag("Vehiculo") == true)
         {
             return;
         }
 
-        if (collision.gameObject.CompareTag("Vehiculo"))
+        if(collision.CompareTag("Player") == true)
         {
-            colider.isTrigger = true;
+            MatarJugador(collision.gameObject);
         }
-        else if (collision.gameObject.CompareTag("Player"))
-        {
-            colider.isTrigger = false;
-        }
-
     }
 
-    private void OnCollisionExit2D(Collision2D collision)
+    private void MatarJugador(GameObject jugadorObject)
     {
-        colider.isTrigger = false;
+        var jugadorScript = jugadorObject.GetComponent<Player>();
+
+        if (jugadorScript.vidaActual > 1)
+        {
+            jugadorScript.vidaActual--;
+            jugadorScript.transform.position = jugadorScript.posRespawn;
+        }
+        else
+        {
+            jugadorScript.vidaActual--;
+            jugadorScript.Morir();
+        }
     }
 }
