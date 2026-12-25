@@ -3,8 +3,8 @@ using System.Collections;
 
 public class Animaciones : MonoBehaviour
 {
-    [SerializeField] private SpriteRenderer spriteRenderer;
-    [SerializeField] private Transform jugadorVisual;
+    [SerializeField] public SpriteRenderer spriteRenderer;
+    [SerializeField] public Transform jugadorVisual;
     private GameObject jugadorObject;
 
 
@@ -19,6 +19,7 @@ public class Animaciones : MonoBehaviour
     [SerializeField] private float fpsHit = 8f;
 
     public bool isMoving;
+    private bool ultimoMving;
 
     private float tiempoPorFrame;
     private int indiceFrame;

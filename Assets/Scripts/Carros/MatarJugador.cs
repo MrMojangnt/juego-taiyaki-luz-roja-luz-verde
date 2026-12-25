@@ -17,7 +17,6 @@ public class IgnorarVehiculoCollider : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)//lol no es collision pero igual
     {
-        Debug.Log($"Golpe por: {name} en {collision.name}", this);
         if (collision.CompareTag("Vehiculo") == true)
         {
             return;

@@ -34,6 +34,12 @@ public class Movimiento : MonoBehaviour
 
     private void Update()
     {
+        if(jugadorScript.animacionesScript == null)
+        {
+            Debug.LogError("No hay un script de animaciones asignado en el objeto Player");
+            return;
+        }
+
         LeerEntradaDeMovimiento();
     }
 
@@ -64,29 +70,38 @@ public class Movimiento : MonoBehaviour
         float movY = 0f;
 
         float valorDeMovimiento = 1f;
+        jugadorScript.animacionesScript.isMoving = false;
 
         if (jugadorScript.ModoInvertido == true) valorDeMovimiento *= -1;
 
         if(teclado.leftArrowKey.isPressed || teclado.aKey.isPressed)
         {
+            jugadorScript.animacionesScript.direccion = 2;
+            jugadorScript.animacionesScript.spriteRenderer.flipX = true;
             jugadorScript.animacionesScript.isMoving = true;
             movX -= valorDeMovimiento;
         }
 
         if(teclado.rightArrowKey.isPressed || teclado.dKey.isPressed)
         {
+            jugadorScript.animacionesScript.direccion = 2;
+            jugadorScript.animacionesScript.spriteRenderer.flipX = false;
             jugadorScript.animacionesScript.isMoving = true;
             movX += valorDeMovimiento;
         }
 
         if(teclado.downArrowKey.isPressed || teclado.sKey.isPressed)
         {
+            jugadorScript.animacionesScript.direccion = 0;
+            jugadorScript.animacionesScript.spriteRenderer.flipX = false;
             jugadorScript.animacionesScript.isMoving = true;
             movY -= valorDeMovimiento;
         }
 
         if(teclado.upArrowKey.isPressed || teclado.wKey.isPressed)
         {
+            jugadorScript.animacionesScript.direccion = 4;
+            jugadorScript.animacionesScript.spriteRenderer.flipX = false;
             jugadorScript.animacionesScript.isMoving = true;
             movY += valorDeMovimiento;
         }

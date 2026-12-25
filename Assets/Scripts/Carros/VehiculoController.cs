@@ -50,11 +50,8 @@ public class VehiculoController : MonoBehaviour
             return;
         }
 
-        Debug.Log(rb.linearVelocity);
-
         float velocidadDireccionada = velocidadInicial * direccionY;
         rb.linearVelocity = new Vector2(0f, velocidadDireccionada);
-        Debug.Log(rb.linearVelocity);
     }
 
     public void InicializarVehiculoData(VehiculoData nuevosDatosDelVehiculo, Colores nuevoColor, int nuevaDireccionY, float nuevaVelocidadInicial)
