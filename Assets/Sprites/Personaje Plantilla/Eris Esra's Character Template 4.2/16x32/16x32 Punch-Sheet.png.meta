@@ -1,0 +1,1029 @@
+fileFormatVersion: 2
+guid: 77f52d5eb7cdfa603a57ca7540569bf2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3833885786409668795
+    second: 16x32 Punch-Sheet_0
+  - first:
+      213: -4224748642453728040
+    second: 16x32 Punch-Sheet_1
+  - first:
+      213: 5210315587848247654
+    second: 16x32 Punch-Sheet_2
+  - first:
+      213: 1721893025834986637
+    second: 16x32 Punch-Sheet_3
+  - first:
+      213: 5850263131370261314
+    second: 16x32 Punch-Sheet_4
+  - first:
+      213: -6740617543747318339
+    second: 16x32 Punch-Sheet_5
+  - first:
+      213: 9022431613422502307
+    second: 16x32 Punch-Sheet_6
+  - first:
+      213: -1564043769372252737
+    second: 16x32 Punch-Sheet_7
+  - first:
+      213: 8387005788503594600
+    second: 16x32 Punch-Sheet_8
+  - first:
+      213: 3688251403630513121
+    second: 16x32 Punch-Sheet_9
+  - first:
+      213: -5496115706698416439
+    second: 16x32 Punch-Sheet_10
+  - first:
+      213: -4367224001970167335
+    second: 16x32 Punch-Sheet_11
+  - first:
+      213: 9028859897201991733
+    second: 16x32 Punch-Sheet_12
+  - first:
+      213: 133245348505311500
+    second: 16x32 Punch-Sheet_13
+  - first:
+      213: -1739546045640283659
+    second: 16x32 Punch-Sheet_14
+  - first:
+      213: -3422534126478614724
+    second: 16x32 Punch-Sheet_15
+  - first:
+      213: -4436583364412480354
+    second: 16x32 Punch-Sheet_16
+  - first:
+      213: 3286597045555927823
+    second: 16x32 Punch-Sheet_17
+  - first:
+      213: 8095368988144907862
+    second: 16x32 Punch-Sheet_18
+  - first:
+      213: 1959841452007018528
+    second: 16x32 Punch-Sheet_19
+  - first:
+      213: -4373895471131371996
+    second: 16x32 Punch-Sheet_20
+  - first:
+      213: 956559257207374462
+    second: 16x32 Punch-Sheet_21
+  - first:
+      213: -4578104453851055010
+    second: 16x32 Punch-Sheet_22
+  - first:
+      213: 8515885068120086747
+    second: 16x32 Punch-Sheet_23
+  - first:
+      213: 1874579788424513819
+    second: 16x32 Punch-Sheet_24
+  - first:
+      213: 719310692983751904
+    second: 16x32 Punch-Sheet_25
+  - first:
+      213: 4000052073683133169
+    second: 16x32 Punch-Sheet_26
+  - first:
+      213: 4963389558149017130
+    second: 16x32 Punch-Sheet_27
+  - first:
+      213: -6510544440734486823
+    second: 16x32 Punch-Sheet_28
+  - first:
+      213: -5471304477720585321
+    second: 16x32 Punch-Sheet_29
+  - first:
+      213: -5382336516131488925
+    second: 16x32 Punch-Sheet_30
+  - first:
+      213: -3293630482363983211
+    second: 16x32 Punch-Sheet_31
+  - first:
+      213: 465253783132839475
+    second: 16x32 Punch-Sheet_32
+  - first:
+      213: -3352918386693164099
+    second: 16x32 Punch-Sheet_33
+  - first:
+      213: 2609488161027490382
+    second: 16x32 Punch-Sheet_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 191
+        width: 18
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54fe1a7a03d4bcac0800000000000000
+      internalID: -3833885786409668795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 191
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d45b3d4e7dae55c0800000000000000
+      internalID: -4224748642453728040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 191
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6691065fb62ce4840800000000000000
+      internalID: 5210315587848247654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 191
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8ced12859465e710800000000000000
+      internalID: 1721893025834986637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 191
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24b83eb625f403150800000000000000
+      internalID: 5850263131370261314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 191
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbdcc2aae048472a0800000000000000
+      internalID: -6740617543747318339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 191
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a18d40efbd163d70800000000000000
+      internalID: 9022431613422502307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 143
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb567697a766b4ae0800000000000000
+      internalID: -1564043769372252737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 143
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 866d6e01451a46470800000000000000
+      internalID: 8387005788503594600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 143
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eb8bb34c1d4f2330800000000000000
+      internalID: 3688251403630513121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 143
+        width: 28
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cebbc962efd9b3b0800000000000000
+      internalID: -5496115706698416439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 144
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d12204a8e08463c0800000000000000
+      internalID: -4367224001970167335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 144
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 530ae735d34fc4d70800000000000000
+      internalID: 9028859897201991733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 143
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c09d1a140f169d100800000000000000
+      internalID: 133245348505311500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 95
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f9ec278614ebd7e0800000000000000
+      internalID: -1739546045640283659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 95
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3f17976857b080d0800000000000000
+      internalID: -3422534126478614724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 95
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9469c3afe61e62c0800000000000000
+      internalID: -4436583364412480354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 95
+        width: 27
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0b953c89965c9d20800000000000000
+      internalID: 3286597045555927823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 95
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65637102437885070800000000000000
+      internalID: 8095368988144907862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 95
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 020d6faba61c23b10800000000000000
+      internalID: 1959841452007018528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 95
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 426568e2e3dcc43c0800000000000000
+      internalID: -4373895471131371996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 47
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e72057c8391664d00800000000000000
+      internalID: 956559257207374462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 47
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5cf29b414e4770c0800000000000000
+      internalID: -4578104453851055010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 47
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd8d951b9508e2670800000000000000
+      internalID: 8515885068120086747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 47
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b198b28b268d30a10800000000000000
+      internalID: 1874579788424513819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_25
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 48
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e4cf62a3418bf900800000000000000
+      internalID: 719310692983751904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_26
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 48
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f2a2f6fa2a038730800000000000000
+      internalID: 4000052073683133169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_27
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 47
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2eea57818081e440800000000000000
+      internalID: 4963389558149017130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_28
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 0
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9de60a35356e5a5a0800000000000000
+      internalID: -6510544440734486823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_29
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 0
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79bd573d0950214b0800000000000000
+      internalID: -5471304477720585321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_30
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 0
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36b7e5694791e45b0800000000000000
+      internalID: -5382336516131488925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_31
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 0
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59adb45d68caa42d0800000000000000
+      internalID: -3293630482363983211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_32
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 0
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33e1a0ac9d9e47600800000000000000
+      internalID: 465253783132839475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_33
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 0
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db33748ed7a0871d0800000000000000
+      internalID: -3352918386693164099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16x32 Punch-Sheet_34
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 0
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4281a328a3c63420800000000000000
+      internalID: 2609488161027490382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      16x32 Punch-Sheet_0: -3833885786409668795
+      16x32 Punch-Sheet_1: -4224748642453728040
+      16x32 Punch-Sheet_10: -5496115706698416439
+      16x32 Punch-Sheet_11: -4367224001970167335
+      16x32 Punch-Sheet_12: 9028859897201991733
+      16x32 Punch-Sheet_13: 133245348505311500
+      16x32 Punch-Sheet_14: -1739546045640283659
+      16x32 Punch-Sheet_15: -3422534126478614724
+      16x32 Punch-Sheet_16: -4436583364412480354
+      16x32 Punch-Sheet_17: 3286597045555927823
+      16x32 Punch-Sheet_18: 8095368988144907862
+      16x32 Punch-Sheet_19: 1959841452007018528
+      16x32 Punch-Sheet_2: 5210315587848247654
+      16x32 Punch-Sheet_20: -4373895471131371996
+      16x32 Punch-Sheet_21: 956559257207374462
+      16x32 Punch-Sheet_22: -4578104453851055010
+      16x32 Punch-Sheet_23: 8515885068120086747
+      16x32 Punch-Sheet_24: 1874579788424513819
+      16x32 Punch-Sheet_25: 719310692983751904
+      16x32 Punch-Sheet_26: 4000052073683133169
+      16x32 Punch-Sheet_27: 4963389558149017130
+      16x32 Punch-Sheet_28: -6510544440734486823
+      16x32 Punch-Sheet_29: -5471304477720585321
+      16x32 Punch-Sheet_3: 1721893025834986637
+      16x32 Punch-Sheet_30: -5382336516131488925
+      16x32 Punch-Sheet_31: -3293630482363983211
+      16x32 Punch-Sheet_32: 465253783132839475
+      16x32 Punch-Sheet_33: -3352918386693164099
+      16x32 Punch-Sheet_34: 2609488161027490382
+      16x32 Punch-Sheet_4: 5850263131370261314
+      16x32 Punch-Sheet_5: -6740617543747318339
+      16x32 Punch-Sheet_6: 9022431613422502307
+      16x32 Punch-Sheet_7: -1564043769372252737
+      16x32 Punch-Sheet_8: 8387005788503594600
+      16x32 Punch-Sheet_9: 3688251403630513121
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
