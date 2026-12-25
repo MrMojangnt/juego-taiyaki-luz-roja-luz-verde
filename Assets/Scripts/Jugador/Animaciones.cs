@@ -27,6 +27,9 @@ public class Animaciones : MonoBehaviour
     private Coroutine rutinaHit;
     private WaitForSeconds waitHit;
 
+    public int direccion;
+    private int ultimaDireccion;
+
     private void Awake()
     {
         InicializarVariables();
@@ -34,10 +37,20 @@ public class Animaciones : MonoBehaviour
 
     private void Update()
     {
-        if (spriteRenderer == null || hiteado == true) return;
+        if (spriteRenderer == null || hiteado == true)
+        {
+            return;
+        }
 
         Sprite[] framesActuales;
         float fpsActuales;
+
+        if (direccion != ultimaDireccion)
+        {
+            ultimaDireccion = direccion;
+            indiceFrame = 0;
+            tiempoPorFrame = 0f;
+        }
 
         if (isMoving)
         {
@@ -55,25 +68,29 @@ public class Animaciones : MonoBehaviour
             return;
         }
 
+        int inicioBloqueAnimado = IndiceBloqueAnimado(4, framesActuales.Length);
+
         tiempoPorFrame += Time.deltaTime;
         float duracionFrame = 1f / fpsActuales;
-
-        if (fpsActuales <= 0.01f)
-        {
-            duracionFrame = 1f;
-        }
 
         if (tiempoPorFrame >= duracionFrame)
         {
             tiempoPorFrame = 0f;
             indiceFrame++;
 
-            if (indiceFrame >= framesActuales.Length)
+            if (indiceFrame >= 4)
             {
                 indiceFrame = 0;
             }
 
-            spriteRenderer.sprite = framesActuales[indiceFrame];
+            int indiceFinal = inicioBloqueAnimado + indiceFrame;
+            
+            if (indiceFinal >= framesActuales.Length)
+            {
+                indiceFinal = 0;
+            }
+
+            spriteRenderer.sprite = framesActuales[indiceFinal];
         }
     }
 
@@ -94,25 +111,33 @@ public class Animaciones : MonoBehaviour
             StopCoroutine(rutinaHit);
         }
 
-        float tiempoPorFrameActual = 1f/ fpsHit;
+        float tiempoPorFrameActual = 1f / fpsHit;
 
-        if(fpsHit <= 0.01f)
+        if (fpsHit <= 0.01f)
         {
             tiempoPorFrameActual = 0.1f;
         }
 
         waitHit = new WaitForSeconds(tiempoPorFrameActual);
 
-        rutinaHit = StartCoroutine(HitAnimation());    
+        rutinaHit = StartCoroutine(HitAnimation());
     }
 
     private IEnumerator HitAnimation()//ahora si es tapudo el nombre
     {
         hiteado = true;
 
-        for (int i = 0; i < framesHit.Length; i++)
+        int inicioHit = IndiceBloqueAnimado(7, framesHit.Length);
+        int framesPorBloque = 7;
+
+        if((inicioHit + framesPorBloque) > framesHit.Length)
         {
-            spriteRenderer.sprite = framesHit[i];
+            framesPorBloque = framesHit.Length - inicioHit;
+        }
+
+        for(int i = 0; i < framesPorBloque; i++)
+        {
+            spriteRenderer.sprite = framesHit[inicioHit + i];
             yield return waitHit;
         }
 
@@ -120,6 +145,29 @@ public class Animaciones : MonoBehaviour
         tiempoPorFrame = 0f;
         hiteado = false;
         rutinaHit = null;
+    }
+
+    private int IndiceBloqueAnimado(int framesPorDireccion, int totalFrames)
+    {
+        int dir = direccion;
+
+        if (dir < 0)
+        {
+            dir = 0;
+        }
+        else if (dir > 4)
+        {
+            dir = 4;
+        }
+
+        int indice = dir * framesPorDireccion;
+
+        if ((indice + framesPorDireccion) > totalFrames)
+        {
+            return 0;
+        }
+
+        return indice;
     }
 
     private void InicializarVariables()

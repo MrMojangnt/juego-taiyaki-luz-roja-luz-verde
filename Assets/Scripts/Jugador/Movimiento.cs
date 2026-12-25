@@ -67,10 +67,29 @@ public class Movimiento : MonoBehaviour
 
         if (jugadorScript.ModoInvertido == true) valorDeMovimiento *= -1;
 
-        if (teclado.leftArrowKey.isPressed || teclado.aKey.isPressed) movX -= valorDeMovimiento;
-        if (teclado.rightArrowKey.isPressed || teclado.dKey.isPressed) movX += valorDeMovimiento;
-        if (teclado.downArrowKey.isPressed || teclado.sKey.isPressed) movY -= valorDeMovimiento;
-        if (teclado.upArrowKey.isPressed || teclado.wKey.isPressed) movY += valorDeMovimiento;
+        if(teclado.leftArrowKey.isPressed || teclado.aKey.isPressed)
+        {
+            jugadorScript.animacionesScript.isMoving = true;
+            movX -= valorDeMovimiento;
+        }
+
+        if(teclado.rightArrowKey.isPressed || teclado.dKey.isPressed)
+        {
+            jugadorScript.animacionesScript.isMoving = true;
+            movX += valorDeMovimiento;
+        }
+
+        if(teclado.downArrowKey.isPressed || teclado.sKey.isPressed)
+        {
+            jugadorScript.animacionesScript.isMoving = true;
+            movY -= valorDeMovimiento;
+        }
+
+        if(teclado.upArrowKey.isPressed || teclado.wKey.isPressed)
+        {
+            jugadorScript.animacionesScript.isMoving = true;
+            movY += valorDeMovimiento;
+        }
 
         direccion = new Vector2(movX, movY).normalized;
 
