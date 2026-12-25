@@ -8,6 +8,8 @@ public class Movimiento : MonoBehaviour
     public Vector2 direccion;
     public Rigidbody2D rb;
 
+    private Animaciones an;
+
 
     private void Start()
     {
@@ -29,12 +31,16 @@ public class Movimiento : MonoBehaviour
 
         if (rb == null) rb = GetComponentInParent<Rigidbody2D>();
 
+        an = jugadorScript.animacionesScript;
+
 
     }
 
     private void Update()
     {
-        if(jugadorScript.animacionesScript == null)
+        if (jugadorScript == null) return;
+
+        if (jugadorScript.animacionesScript == null)
         {
             Debug.LogError("No hay un script de animaciones asignado en el objeto Player");
             return;
@@ -61,52 +67,95 @@ public class Movimiento : MonoBehaviour
         if (teclado == null)
         {
             direccion = Vector2.zero;
+            jugadorScript.animacionesScript.isMoving = false;
             return;
         }
-
-        if (jugadorScript == null) return;
 
         float movX = 0f;
         float movY = 0f;
 
         float valorDeMovimiento = 1f;
-        jugadorScript.animacionesScript.isMoving = false;
 
-        if (jugadorScript.ModoInvertido == true) valorDeMovimiento *= -1;
-
-        if(teclado.leftArrowKey.isPressed || teclado.aKey.isPressed)
+        if (jugadorScript.ModoInvertido == true)
         {
-            jugadorScript.animacionesScript.direccion = 2;
-            jugadorScript.animacionesScript.spriteRenderer.flipX = true;
-            jugadorScript.animacionesScript.isMoving = true;
+            valorDeMovimiento *= -1f;
+        }
+
+        if (teclado.leftArrowKey.isPressed || teclado.aKey.isPressed)
+        {
             movX -= valorDeMovimiento;
         }
 
-        if(teclado.rightArrowKey.isPressed || teclado.dKey.isPressed)
+        if (teclado.rightArrowKey.isPressed || teclado.dKey.isPressed)
         {
-            jugadorScript.animacionesScript.direccion = 2;
-            jugadorScript.animacionesScript.spriteRenderer.flipX = false;
-            jugadorScript.animacionesScript.isMoving = true;
             movX += valorDeMovimiento;
         }
 
-        if(teclado.downArrowKey.isPressed || teclado.sKey.isPressed)
+        if (teclado.downArrowKey.isPressed || teclado.sKey.isPressed)
         {
-            jugadorScript.animacionesScript.direccion = 0;
-            jugadorScript.animacionesScript.spriteRenderer.flipX = false;
-            jugadorScript.animacionesScript.isMoving = true;
             movY -= valorDeMovimiento;
         }
 
-        if(teclado.upArrowKey.isPressed || teclado.wKey.isPressed)
+        if (teclado.upArrowKey.isPressed || teclado.wKey.isPressed)
         {
-            jugadorScript.animacionesScript.direccion = 4;
-            jugadorScript.animacionesScript.spriteRenderer.flipX = false;
-            jugadorScript.animacionesScript.isMoving = true;
             movY += valorDeMovimiento;
         }
 
         direccion = new Vector2(movX, movY).normalized;
 
+        bool isMoving;
+
+        if (direccion.sqrMagnitude > 0.001f)
+        {
+            isMoving = true;
+        }
+        else
+        {
+            isMoving = false;
+        }
+
+        jugadorScript.animacionesScript.isMoving = isMoving;
+        bool cambiaEnX = false;
+        bool cambiaEnY = false; //estas dos son para diagonales
+
+        if (direccion.x < -0.01f)
+        {
+            an.spriteRenderer.flipX = true;
+            cambiaEnX = true;
+        }
+        else if (direccion.x > 0.01f)
+        {
+            an.spriteRenderer.flipX = false;
+            cambiaEnX = true;
+        }
+
+        if (direccion.y < 0.01f || direccion.y > 0.01f)
+        {
+            cambiaEnY = true;
+        }
+
+        if (cambiaEnX == true && cambiaEnY == true)
+        {
+            if (direccion.y < 0f)
+            {
+                an.direccion = 1;
+            }
+            else
+            {
+                an.direccion = 3;
+            }
+        }
+        else if (cambiaEnX)
+        {
+            an.direccion = 2;
+        }
+        else if(direccion.y > 0f)
+        {
+            an.direccion = 4;
+        }
+        else
+        {
+            an.direccion = 0;
+        }
     }
 }
