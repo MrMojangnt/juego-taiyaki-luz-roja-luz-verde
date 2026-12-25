@@ -6,9 +6,10 @@ public class Player : MonoBehaviour
     public int vidaActual;
     public const int vidaMaxima = 3;
 
-    public Vector2 posRespawn = new Vector2(-7.7f, -0.7f);
+    public Vector2 posRespawn = new Vector2(-7.74f, -3.09f);
 
     [SerializeField] public Transform jugadorVisual;
+    [SerializeField] public Animaciones animacionesScript;
     public static bool isAlive;//alch las variables en ingles suenan mejor
 
     public bool ModoInvertido = false; //es para despues para que por cierto item se le inviertan los controles

@@ -25,6 +25,7 @@ public class Animaciones : MonoBehaviour
 
     private bool hiteado; //no se me ocurrió mejor nombre
     private Coroutine rutinaHit;
+    private WaitForSeconds waitHit;
 
     private void Awake()
     {
@@ -33,7 +34,7 @@ public class Animaciones : MonoBehaviour
 
     private void Update()
     {
-        if (spriteRenderer == null) return;
+        if (spriteRenderer == null || hiteado == true) return;
 
         Sprite[] framesActuales;
         float fpsActuales;
@@ -49,13 +50,76 @@ public class Animaciones : MonoBehaviour
             fpsActuales = fpsIdle;
         }
 
-        if(framesActuales == null || framesActuales.Length < 20)
+        if (framesActuales == null || framesActuales.Length < 20)
         {
             return;
         }
 
         tiempoPorFrame += Time.deltaTime;
         float duracionFrame = 1f / fpsActuales;
+
+        if (fpsActuales <= 0.01f)
+        {
+            duracionFrame = 1f;
+        }
+
+        if (tiempoPorFrame >= duracionFrame)
+        {
+            tiempoPorFrame = 0f;
+            indiceFrame++;
+
+            if (indiceFrame >= framesActuales.Length)
+            {
+                indiceFrame = 0;
+            }
+
+            spriteRenderer.sprite = framesActuales[indiceFrame];
+        }
+    }
+
+    public void ActivarGolpe()
+    {
+        if (spriteRenderer == null)
+        {
+            return;
+        }
+
+        if (framesHit == null || framesHit.Length < 35)
+        {
+            return;
+        }
+
+        if (rutinaHit != null)
+        {
+            StopCoroutine(rutinaHit);
+        }
+
+        float tiempoPorFrameActual = 1f/ fpsHit;
+
+        if(fpsHit <= 0.01f)
+        {
+            tiempoPorFrameActual = 0.1f;
+        }
+
+        waitHit = new WaitForSeconds(tiempoPorFrameActual);
+
+        rutinaHit = StartCoroutine(HitAnimation());    
+    }
+
+    private IEnumerator HitAnimation()//ahora si es tapudo el nombre
+    {
+        hiteado = true;
+
+        for (int i = 0; i < framesHit.Length; i++)
+        {
+            spriteRenderer.sprite = framesHit[i];
+            yield return waitHit;
+        }
+
+        indiceFrame = 0;
+        tiempoPorFrame = 0f;
+        hiteado = false;
+        rutinaHit = null;
     }
 
     private void InicializarVariables()

@@ -137,9 +137,12 @@ public class VehiculoController : MonoBehaviour
     {
         var jugadorScript = ObtenerJugadorScript(collision.gameObject);
 
+        if(jugadorScript.animacionesScript == null) return;
+
         if(jugadorScript.vidaActual > 1)
         {
             jugadorScript.vidaActual--;
+            jugadorScript.animacionesScript.ActivarGolpe();
             jugadorScript.transform.position = jugadorScript.posRespawn;
         }
         else
