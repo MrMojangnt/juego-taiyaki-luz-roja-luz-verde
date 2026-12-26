@@ -53,7 +53,7 @@ public class EscenarioJuego : MonoBehaviour
         canvasMenuMuerte.enabled = false;
         PanelMuerteAbierto = false;
 
-        
+
         semaforoObject.SetActive(false);
         canvasHUD.enabled = true;
         canvasBackground.enabled = true;
@@ -81,7 +81,7 @@ public class EscenarioJuego : MonoBehaviour
         if (PanelMuerteAbierto == true)
         {
             vehiculoSpawnerAbajo.enabled = false;
-            vehiculoSpawnerAbajo.enabled = false;
+            vehiculoSpawnerArriba.enabled = false;
         }
 
         Verificar0VidasJugador();
@@ -165,7 +165,7 @@ public class EscenarioJuego : MonoBehaviour
             return false;
         }
 
-        if(semaforoControllerScript != null && semaforoObject == null)
+        if (semaforoControllerScript != null && semaforoObject == null)
         {
             semaforoObject = semaforoControllerScript.transform.gameObject;
         }
@@ -308,7 +308,7 @@ public class EscenarioJuego : MonoBehaviour
             canvasHUD.enabled = false;
             canvasBackground.enabled = false;
             vehiculoSpawnerAbajo.enabled = false;
-            vehiculoSpawnerAbajo.enabled = false;
+            vehiculoSpawnerArriba.enabled = false;
             EscenarioJuego.puedeRespawnear = true;
             escenarioControllerScript.CambiarEstadoConFade(transicionControllerScript, Estados.MenuPrincipal, canvasMenuMuerte);
         });

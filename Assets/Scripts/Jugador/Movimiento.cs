@@ -81,6 +81,8 @@ public class Movimiento : MonoBehaviour
             valorDeMovimiento *= -1f;
         }
 
+        if(EscenarioJuego.hiteado == true) return;  
+
         if (teclado.leftArrowKey.isPressed || teclado.aKey.isPressed)
         {
             movX -= valorDeMovimiento;
