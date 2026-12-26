@@ -1144,6 +1144,7 @@ MonoBehaviour:
   jugadorVisual: {fileID: 285252622}
   animacionesScript: {fileID: 285252623}
   audioJuegoScript: {fileID: 331390439}
+  semaforoControllerScript: {fileID: 368475040}
   collidersito: {fileID: 142636787}
   ModoInvertido: 0
   velocidad: 0

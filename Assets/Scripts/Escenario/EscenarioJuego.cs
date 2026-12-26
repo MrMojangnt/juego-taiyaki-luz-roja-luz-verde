@@ -268,6 +268,7 @@ public class EscenarioJuego : MonoBehaviour
         }
 
         jugadorObject.SetActive(true);
+        EscenarioJuego.hiteado = false;
         EscenarioJuego.puedeRespawnear = true;
         Player.isAlive = true;
         jugadorScript.vidaActual = 3;

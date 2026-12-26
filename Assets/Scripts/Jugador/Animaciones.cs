@@ -95,6 +95,8 @@ public class Animaciones : MonoBehaviour
 
     public void ActivarGolpe()
     {
+        EscenarioJuego.hiteado = true;
+
         if (spriteRenderer == null)
         {
             return;
@@ -146,10 +148,10 @@ public class Animaciones : MonoBehaviour
         indiceFrame = 0;
         tiempoPorFrame = 0f;
         hiteado = false;
-        EscenarioJuego.puedeRespawnear = true;
         rutinaHit = null;
 
-        EscenarioJuego.hiteado = hiteado;
+        EscenarioJuego.hiteado = false;
+        EscenarioJuego.puedeRespawnear = true;
     }
 
     private int IndiceBloqueAnimado(int framesPorDireccion, int totalFrames)

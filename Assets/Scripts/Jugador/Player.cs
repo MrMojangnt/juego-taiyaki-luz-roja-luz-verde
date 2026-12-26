@@ -13,6 +13,7 @@ public class Player : MonoBehaviour
     [SerializeField] public Transform jugadorVisual;
     [SerializeField] public Animaciones animacionesScript;
     [SerializeField] public AudioSFX audioJuegoScript;
+    [SerializeField] public SemaforoController semaforoControllerScript;
 
     [SerializeField] public Collider2D collidersito;
     public static bool isAlive;//alch las variables en ingles suenan mejor
@@ -53,10 +54,17 @@ public class Player : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (Player.isAlive == false || EscenarioJuego.hiteado == true)
+        {
+            return;
+        }
+
         if (SemaforoController.luz == ColorLuz.Rojo && Player.isMoving == true)
         {
-            audioJuegoScript.ReproducirHitSound();
-            animacionesScript.ActivarGolpe();
+            Player.isMoving = false;
+            semaforoControllerScript.enabled = false;
+            semaforoControllerScript.jugando = true;
+            semaforoControllerScript.enabled = true;
             Player.VerificarMuerteORespawn(this);
         }
     }
@@ -73,6 +81,7 @@ public class Player : MonoBehaviour
     {
         velocidad = 0f;
         isAlive = false;
+        EscenarioJuego.hiteado = false;
         EscenarioJuego.puedeRespawnear = false;
         gameObject.SetActive(false);
     }
@@ -81,12 +90,13 @@ public class Player : MonoBehaviour
     {
         if (EscenarioJuego.hiteado == true) return;
 
-
+        EscenarioJuego.hiteado = true;
         if (jugador.vidaActual > 1)
         {
             jugador.vidaActual--;
             jugador.velocidad = 0f;
             jugador.animacionesScript.ActivarGolpe();
+            jugador.audioJuegoScript.ReproducirHitSound();
         }
         else
         {

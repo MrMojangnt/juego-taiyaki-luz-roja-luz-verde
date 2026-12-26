@@ -81,6 +81,9 @@ public class Movimiento : MonoBehaviour
             valorDeMovimiento *= -1f;
         }
 
+        direccion = Vector2.zero;
+        Player.isMoving = false;
+
         if(EscenarioJuego.hiteado == true) return;  
 
         if (teclado.leftArrowKey.isPressed || teclado.aKey.isPressed)

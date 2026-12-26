@@ -34,6 +34,7 @@ public class SemaforoController : MonoBehaviour
     private void Awake()
     {
         luzActual = luzInicial;
+        SemaforoController.luz = luzInicial;
         if (VerificarVariables() == false) return;
         SetearSprites(luzActual);
 
@@ -51,6 +52,9 @@ public class SemaforoController : MonoBehaviour
     private void OnDisable()
     {
         DetenerCiclo();
+        luzActual = luzInicial;
+        SemaforoController.luz = luzActual;
+        SetearSprites(luzInicial);
     }
 
     //manipulacion de los estados
