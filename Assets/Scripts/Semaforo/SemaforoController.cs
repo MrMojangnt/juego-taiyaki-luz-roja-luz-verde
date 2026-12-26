@@ -26,6 +26,9 @@ public class SemaforoController : MonoBehaviour
     [SerializeField] private Sprite spriteLuzAmarilla;
     [SerializeField] private Sprite spriteLuzVerde;
 
+    [Header("Sonido")]
+    [SerializeField] public AudioSFX audioJuegoScript;
+
     private Coroutine rutinaLuces;
 
     private void Awake()
@@ -79,12 +82,15 @@ public class SemaforoController : MonoBehaviour
         while (jugando == true)
         {
             CambiarLuz(ColorLuz.Verde);
+            audioJuegoScript.ReproducirCambioDeLuzSemaforoSound();
             yield return new WaitForSeconds(duracionVerde);
 
             CambiarLuz(ColorLuz.Amarillo);
+            audioJuegoScript.ReproducirCambioDeLuzSemaforoSound();
             yield return new WaitForSeconds(duracionAmarillo);
 
             CambiarLuz(ColorLuz.Rojo);
+            audioJuegoScript.ReproducirCambioDeLuzSemaforoSound();
             yield return new WaitForSeconds(duracionRojo);
         }
     }
@@ -128,6 +134,11 @@ public class SemaforoController : MonoBehaviour
         {
             Debug.LogError($"El sprite del semáforo con la luz verde activa no está asignada");
             return false;
+        }
+
+        if(audioJuegoScript == null)
+        {
+            return false;//alch ya estoy erminando y me da hueva poner el debug log
         }
 
         return true;

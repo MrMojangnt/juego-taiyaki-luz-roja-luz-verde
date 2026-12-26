@@ -57,7 +57,9 @@ public class EscenarioController : MonoBehaviour
     [SerializeField] public Button botonVolumenMusica;//no tiene texto, solo icono
     public bool volumenMusicaActivado;
     public bool volumenJuegoActivado;
-    [SerializeField] public AudioSource audioJuego;
+
+    [Header("Audio")]
+    [SerializeField] public AudioSFX audioJuegoScript;
     [SerializeField] public AudioSource audioMusica;
 
     private void Start()
@@ -70,7 +72,7 @@ public class EscenarioController : MonoBehaviour
             Debug.LogError($"Faltan los otros escenariosen {name}");
         }
 
-        if (audioJuego == null)
+        if (audioJuegoScript == null)
         {
             Debug.LogError($"{name} no tiene asignado el AudioSource audioJuego");
             return;
@@ -262,6 +264,7 @@ public class EscenarioController : MonoBehaviour
         botonJugar.onClick.AddListener(() =>
         {
             canvasMenuPrincipal.enabled = false;
+            audioJuegoScript.ReproducirClickBotonSound();
             CambiarEstadoConFade(transicionControllerScript, Estados.Jugando);
         });
         textoBotonJugar.text = "Jugar";
@@ -270,6 +273,7 @@ public class EscenarioController : MonoBehaviour
         botonConfiguracion.onClick.AddListener(() =>
         {
             //aqui no se borra el menu porque la configuracion no ocupara toda la pantalla
+            audioJuegoScript.ReproducirClickBotonSound();
             CambiarEstado(Estados.Configuracion);
         });
         textoBotonConfiguracion.text = "Configuración";
@@ -277,6 +281,7 @@ public class EscenarioController : MonoBehaviour
         botonSalir.onClick.RemoveAllListeners();
         botonSalir.onClick.AddListener(() =>
         {
+            audioJuegoScript.ReproducirClickBotonSound();
             Application.Quit();
 
 #if UNITY_EDITOR
@@ -329,6 +334,7 @@ public class EscenarioController : MonoBehaviour
 
         botonReanudar.onClick.AddListener(() =>
         {
+            audioJuegoScript.ReproducirClickBotonSound();
             panelPausaAbierto = false;
             CambiarEstado(Estados.Jugando);
         });
@@ -336,6 +342,7 @@ public class EscenarioController : MonoBehaviour
 
         botonSalirAlMenuPrincipalPausa.onClick.AddListener(() =>
         {
+            audioJuegoScript.ReproducirClickBotonSound();
             panelPausaAbierto = false;
             escenarioJuego.EliminarCarros();
             escenarioJuego.semaforoControllerScript.jugando = false;
@@ -346,11 +353,13 @@ public class EscenarioController : MonoBehaviour
 
         botonVolumenJuegoPausa.onClick.AddListener(() =>
         {
+            audioJuegoScript.ReproducirClickBotonSound();
             CambiarVolumenJuego();
         });
 
         botonVolumenMusicaPausa.onClick.AddListener(() =>
         {
+            audioJuegoScript.ReproducirClickBotonSound();
             CambiarVolumenMusica();
         });
     }
@@ -388,34 +397,37 @@ public class EscenarioController : MonoBehaviour
         botonVolumenJuego.onClick.AddListener(() =>
         {
             //logica del volumen
+            audioJuegoScript.ReproducirClickBotonSound();
             CambiarVolumenJuego();
         });
 
         botonVolumenMusica.onClick.AddListener(() =>
         {
             //lo mismo que en el volumenJuego
+            audioJuegoScript.ReproducirClickBotonSound();
             CambiarVolumenMusica();
         });
 
         botonSalirAlMenuPrincipal.onClick.AddListener(() =>
         {
+            audioJuegoScript.ReproducirClickBotonSound();
             CambiarEstado(Estados.MenuPrincipal);
         });
     }
 
     private void CambiarVolumenJuego()
     {
-        if (audioJuego == null) return;
+        if (audioJuegoScript == null) return;
 
         if (volumenJuegoActivado == true)
         {
             volumenJuegoActivado = false;
-            audioJuego.mute = true;
+            audioJuegoScript.audioJuego.mute = true;
         }
         else
         {
             volumenJuegoActivado = true;
-            audioJuego.mute = false;
+            audioJuegoScript.audioJuego.mute = false;
         }
 
     }
