@@ -7,6 +7,7 @@ public class AudioSFX : MonoBehaviour
     [SerializeField] public AudioClip clickBoton;
     [SerializeField] public AudioClip hit;
     [SerializeField] public AudioClip cambioDeLuzSemaforo;
+    [SerializeField] public AudioClip winSound;
 
     private void Awake()
     {
@@ -41,5 +42,10 @@ public class AudioSFX : MonoBehaviour
     public void ReproducirCambioDeLuzSemaforoSound()
     {
         Reproducir(cambioDeLuzSemaforo, 1f);
+    }
+
+    public void ReproducirWinSound()
+    {
+        Reproducir(winSound, 1f);
     }
 }

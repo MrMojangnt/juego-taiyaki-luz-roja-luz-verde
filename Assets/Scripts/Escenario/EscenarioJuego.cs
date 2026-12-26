@@ -19,6 +19,9 @@ public class EscenarioJuego : MonoBehaviour
     private Vector2 posRespawn;
     public Vector2 posJugador;
 
+    [Header("Sonidos")]
+    [SerializeField] public AudioSFX audioJuegoScript;
+
     [Header("El mapa")]
     [SerializeField] public Canvas canvasBackground;
 
@@ -38,6 +41,15 @@ public class EscenarioJuego : MonoBehaviour
 
     private int ultimaVida = -1;
 
+    [Header("Panel Win")]
+    [SerializeField] public Collider2D colliderWin;
+    [SerializeField] public Canvas canvasMenuWin;
+    [SerializeField] public Image panelWin;
+    [SerializeField] public TMP_Text TituloPanelWin;
+    [SerializeField] public Button botonRestartWin;
+    [SerializeField] public Button botonSalirMenuWin;
+    public bool panelWinAbierto;
+
     [Header("Vehiculos")]//estas tienen que ser puestas si o si dede unity
     [SerializeField] public VehiculoSpawner vehiculoSpawnerArriba;
     [SerializeField] public VehiculoSpawner vehiculoSpawnerAbajo;
@@ -52,6 +64,9 @@ public class EscenarioJuego : MonoBehaviour
 
         canvasMenuMuerte.enabled = false;
         PanelMuerteAbierto = false;
+
+        canvasMenuWin.enabled = false;
+        panelWin.enabled = false;
 
 
         semaforoObject.SetActive(false);
@@ -246,6 +261,12 @@ public class EscenarioJuego : MonoBehaviour
             canvasMenuMuerte.enabled = false;
         }
 
+        if (panelWinAbierto == true)
+        {
+            panelWinAbierto = false;
+            canvasMenuWin.enabled = false;
+        }
+
         jugadorObject.SetActive(true);
         EscenarioJuego.puedeRespawnear = true;
         Player.isAlive = true;
@@ -253,6 +274,75 @@ public class EscenarioJuego : MonoBehaviour
         jugadorScript.transform.position = posRespawn;
         jugadorScript.velocidad = 2f;
         SetearCorazones(true);
+    }
+
+    //lo del panel win
+    public void ActivarPanelWin()
+    {
+        if (panelWinAbierto == true) return;
+
+        if(audioJuegoScript != null)
+        {
+            audioJuegoScript.ReproducirWinSound();
+        }
+
+        vehiculoSpawnerAbajo.enabled = false;
+        vehiculoSpawnerArriba.enabled = false;
+        semaforoControllerScript.jugando = false;
+        semaforoControllerScript.enabled = false;
+        EliminarCarros();
+        Time.timeScale = 0f;
+        jugadorObject.SetActive(false);
+        canvasMenuWin.enabled = true;
+        panelWin.enabled = true;
+        panelWinAbierto = true;
+        SetearBotonesMenuWin();
+    }
+
+    private void SetearBotonesMenuWin()
+    {
+        if (botonRestartWin == null || botonSalirMenuWin == null)
+        {
+            Debug.LogError($"No están inicializados los botones del menu win en {name}");
+            return;
+        }
+
+        if (TituloPanelWin != null)
+        {
+            TituloPanelWin.text = "HAS GANADO";
+        }
+
+        botonRestartWin.onClick.RemoveAllListeners();
+        botonSalirMenuWin.onClick.RemoveAllListeners();
+
+        botonRestartWin.onClick.AddListener(() =>
+        {
+            Time.timeScale = 1f;
+            EliminarCarros();
+            vehiculoSpawnerAbajo.enabled = true;
+            vehiculoSpawnerArriba.enabled = true;
+            semaforoObject.SetActive(true);
+            semaforoControllerScript.jugando = true;
+            semaforoControllerScript.enabled = false;//por si acaso
+            semaforoControllerScript.enabled = true;
+            Respawnear();
+        });
+
+        botonSalirMenuWin.onClick.AddListener(() =>
+        {
+            Time.timeScale = 1f;
+            EliminarCarros();
+            semaforoControllerScript.jugando = false;
+            semaforoObject.SetActive(false);
+            panelWinAbierto = false;
+            canvasMenuWin.enabled = false;
+            canvasBackground.enabled = false;
+            vehiculoSpawnerAbajo.enabled = false;
+            vehiculoSpawnerArriba.enabled = false;
+            puedeRespawnear = true;
+            canvasHUD.enabled = false;
+            MyUtilities.IrAlMenuConFade(transicionControllerScript, escenarioControllerScript, Estados.MenuPrincipal, canvasMenuWin);
+        });
     }
 
     //lo del panel muerte
