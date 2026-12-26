@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 90b38963554439b99a87336f490361df
+guid: a07e8b765c299674e909ba08954c03c2
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -127,7 +127,7 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: color palette
+  - name: Menu principal
     originalName: 
     pivot: {x: 0.5, y: 0}
     alignment: 9
@@ -137,9 +137,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 16
-      height: 8
-    spriteID: a0d89742b2dad56e4a425c450ac66d54
+      width: 320
+      height: 180
+    spriteID: c1e231330d88254d2a9fd9b604ffa431
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -153,25 +153,25 @@ ScriptedImporter:
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 2037201694
+      value0: 2597869905
       value1: 0
       value2: 0
       value3: 0
     guid: 0
-    name: color palette
+    name: Menu principal
     layerFlags: 0
     layerType: 0
     blendMode: 0
     cells:
-    - name: color palette
+    - name: Menu principal
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
         x: 0
         y: 0
-        width: 16
-        height: 8
-      spriteId: a0d89742b2dad56e4a425c450ac66d54
+        width: 320
+        height: 180
+      spriteId: c1e231330d88254d2a9fd9b604ffa431
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -180,5 +180,5 @@ ScriptedImporter:
   platformSettings: []
   generatePhysicsShape: 0
   secondarySpriteTextures: []
-  previousTextureSize: {x: 32, y: 16}
-  canvasSize: {x: 16, y: 8}
+  previousTextureSize: {x: 512, y: 256}
+  canvasSize: {x: 320, y: 180}
