@@ -12,6 +12,7 @@ public class SemaforoController : MonoBehaviour
 {
     [SerializeField] private ColorLuz luzInicial = ColorLuz.Verde;
     public ColorLuz luzActual;
+    public static ColorLuz luz;
     public bool jugando;//esta la controlará escenario juego
 
     [Header("Duracion de las luces")]
@@ -53,6 +54,7 @@ public class SemaforoController : MonoBehaviour
     public void CambiarLuz(ColorLuz nuevaLuz)
     {
         luzActual = nuevaLuz;
+        SemaforoController.luz = luzActual;
         SetearSprites(nuevaLuz);
     }
 

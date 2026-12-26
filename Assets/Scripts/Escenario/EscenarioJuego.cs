@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Unity.VisualScripting;
 
 public class EscenarioJuego : MonoBehaviour
 {
@@ -40,6 +41,10 @@ public class EscenarioJuego : MonoBehaviour
     [Header("Vehiculos")]//estas tienen que ser puestas si o si dede unity
     [SerializeField] public VehiculoSpawner vehiculoSpawnerArriba;
     [SerializeField] public VehiculoSpawner vehiculoSpawnerAbajo;
+
+    [Header("Variables estaticas para controlar los respawns")]
+    public static bool puedeRespawnear;
+    public static bool hiteado;
 
     private void Start()
     {
@@ -242,10 +247,11 @@ public class EscenarioJuego : MonoBehaviour
         }
 
         jugadorObject.SetActive(true);
+        EscenarioJuego.puedeRespawnear = true;
         Player.isAlive = true;
         jugadorScript.vidaActual = 3;
         jugadorScript.transform.position = posRespawn;
-        jugadorScript.velocidad = 5f;
+        jugadorScript.velocidad = 2f;
         SetearCorazones(true);
     }
 
@@ -303,6 +309,7 @@ public class EscenarioJuego : MonoBehaviour
             canvasBackground.enabled = false;
             vehiculoSpawnerAbajo.enabled = false;
             vehiculoSpawnerAbajo.enabled = false;
+            EscenarioJuego.puedeRespawnear = true;
             escenarioControllerScript.CambiarEstadoConFade(transicionControllerScript, Estados.MenuPrincipal, canvasMenuMuerte);
         });
     }

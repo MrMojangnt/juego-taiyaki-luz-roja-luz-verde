@@ -67,7 +67,7 @@ public class Movimiento : MonoBehaviour
         if (teclado == null)
         {
             direccion = Vector2.zero;
-            jugadorScript.animacionesScript.isMoving = false;
+            Player.isMoving = false;
             return;
         }
 
@@ -103,18 +103,16 @@ public class Movimiento : MonoBehaviour
 
         direccion = new Vector2(movX, movY).normalized;
 
-        bool isMoving;
 
         if (direccion.sqrMagnitude > 0.001f)
         {
-            isMoving = true;
+            Player.isMoving = true;
         }
         else
         {
-            isMoving = false;
+            Player.isMoving = false;
         }
 
-        jugadorScript.animacionesScript.isMoving = isMoving;
         bool cambiaEnX = false;
         bool cambiaEnY = false; //estas dos son para diagonales
 
@@ -149,7 +147,7 @@ public class Movimiento : MonoBehaviour
         {
             an.direccion = 2;
         }
-        else if(direccion.y > 0f)
+        else if (direccion.y > 0f)
         {
             an.direccion = 4;
         }

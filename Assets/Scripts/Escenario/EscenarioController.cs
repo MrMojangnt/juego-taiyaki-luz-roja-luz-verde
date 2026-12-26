@@ -220,7 +220,7 @@ public class EscenarioController : MonoBehaviour
         escenarioJuego.vehiculoSpawnerAbajo.enabled = true;
         escenarioJuego.vehiculoSpawnerArriba.enabled = true;
         escenarioJuego.jugadorObject.SetActive(true);
-        escenarioJuego.jugadorScript.velocidad = 5f;
+        escenarioJuego.jugadorScript.velocidad = 2f;
     }
 
     //lo del menu principal

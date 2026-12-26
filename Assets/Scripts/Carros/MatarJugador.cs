@@ -37,7 +37,7 @@ public class IgnorarVehiculoCollider : MonoBehaviour
             jugadorScript.vidaActual--;
             jugadorScript.transform.position = jugadorScript.posRespawn;
         }
-        else    
+        else
         {
             jugadorScript.vidaActual--;
             jugadorScript.Morir();

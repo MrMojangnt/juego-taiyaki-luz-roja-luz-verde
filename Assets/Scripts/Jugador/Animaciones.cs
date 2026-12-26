@@ -18,13 +18,11 @@ public class Animaciones : MonoBehaviour
     [SerializeField] private float fpsWalk = 8f;
     [SerializeField] private float fpsHit = 8f;
 
-    public bool isMoving;
-    private bool ultimoMving;
-
     private float tiempoPorFrame;
     private int indiceFrame;
 
     private bool hiteado; //no se me ocurrió mejor nombre
+
     private Coroutine rutinaHit;
     private WaitForSeconds waitHit;
 
@@ -53,7 +51,7 @@ public class Animaciones : MonoBehaviour
             tiempoPorFrame = 0f;
         }
 
-        if (isMoving)
+        if (Player.isMoving)
         {
             framesActuales = framesWalk;
             fpsActuales = fpsWalk;
@@ -85,7 +83,7 @@ public class Animaciones : MonoBehaviour
             }
 
             int indiceFinal = inicioBloqueAnimado + indiceFrame;
-            
+
             if (indiceFinal >= framesActuales.Length)
             {
                 indiceFinal = 0;
@@ -127,16 +125,19 @@ public class Animaciones : MonoBehaviour
     private IEnumerator HitAnimation()//ahora si es tapudo el nombre
     {
         hiteado = true;
+        
+        EscenarioJuego.hiteado = hiteado;
+        EscenarioJuego.puedeRespawnear = false;
 
         int inicioHit = IndiceBloqueAnimado(7, framesHit.Length);
         int framesPorBloque = 7;
 
-        if((inicioHit + framesPorBloque) > framesHit.Length)
+        if ((inicioHit + framesPorBloque) > framesHit.Length)
         {
             framesPorBloque = framesHit.Length - inicioHit;
         }
 
-        for(int i = 0; i < framesPorBloque; i++)
+        for (int i = 0; i < framesPorBloque; i++)
         {
             spriteRenderer.sprite = framesHit[inicioHit + i];
             yield return waitHit;
@@ -145,7 +146,10 @@ public class Animaciones : MonoBehaviour
         indiceFrame = 0;
         tiempoPorFrame = 0f;
         hiteado = false;
+        EscenarioJuego.puedeRespawnear = true;
         rutinaHit = null;
+
+        EscenarioJuego.hiteado = hiteado;
     }
 
     private int IndiceBloqueAnimado(int framesPorDireccion, int totalFrames)
