@@ -1,30 +1,32 @@
-# Luz Roja, Luz Verde
+# Red Light, Green Light
 <img width="780" height="403" alt="image" src="https://github.com/user-attachments/assets/f67e80a6-b056-4f04-84f2-da85779ea1d9" />
 
-## Descripción
-Un juego donde tenés que cruzar la calle, procurando que ningún carro te atropelle y que el semáforo no se ponga en rojo. Porque ambas cosas te bajan 1 vida y si ya tenes una vida pues te matan.
+## Description
+A game where you have to cross the street, making sure you don't get hit by any cars and that the traffic light doesn't turn red. Both of these things cost you one life—and if you’re down to your last life, it’s game over.
 
-## ¿Por qué lo creé?
-Quería hacer un juego, no se me ocurría una temática interesante pero recordé el juego del calamar y el juego de la gallina para cruzar la calle. Entonces medio junté las dos cosas. Tal vez el juego de crossy road sea más complejo, pero este juego es mío, tiene mi esencia. No todos los assets fueron hechos por mí, pero en su mayoría (menos los carros, la música, la fuente y la plantilla del personaje) lo fueron creo. Me gusta lo que hice, espero les guste a ustedes. Sirve para pasar su rato cuando estás aburrido. 
+## Why did I create it?
+I wanted to make a game, but I couldn't think of an interesting theme. Then, I remembered *Squid Game* and the classic "chicken" game of crossing the street, so I combined the two. While a game like *Crossy Road* might be more complex, this one is mine—it has my own personal touch. I didn't create every single asset myself, but most of them are my own work (with the exception of the cars, music, font, and character template). I’m happy with how it turned out, and I hope you enjoy it too! It’s a great way to pass the time when you’re bored.
 
-## Controles
-* **Movimiento:** `WASD` o flechas direccionales
-* **Pausa:** `Esc`
+## Controls
+* **Movement:** `WASD` or arrow keys
+* **Pause:** `Esc`
 
-## ¿Cómo jugar?
-Tenés que cruzar la calle sin que te atropellen los carros y sin que la luz del semáforo esté en rojo
+## How to play
+Cross the street without getting hit by cars and without the traffic light being red.
 
-## Declaración de uso de IA
-Fue utilizada como ayuda para el script de transiciones y también para entender porque ciertos objetos de unity no se veian y entender bien los layer orders. Además, me ayudó en mi último bug que fue que se le bajaban las 3 vidas al personaje cuando moria por el semáforo.
+## AI Usage Statement
+AI was used to assist with the transition script, as well as to troubleshoot why certain Unity objects weren't appearing and to better understand layer ordering. It also helped me fix a final bug where the character would lose all 3 lives at once when dying due to the traffic light.
 
-## Créditos y licencias
-* **Sprites de personaje:** [Character Templates Pack](https://erisesra.itch.io/character-templates-pack) por Erisesra.
-  * Uso comercial y no comercial permitido; crédito opcional.
-* **Sprites de vehículos:** [Pixel Vehicles](https://minzinn.itch.io/pixelvehicles) por Minzinn.
-  * Licencia Creative Commons Attribution 4.0 International (CC BY 4.0); uso libre en proyectos.
-* **Tipografía:** [BoldPixels](https://yukipixels.itch.io/boldpixels) por Yūki (`@YukiPixels`).
-  * Licencia Creative Commons Attribution-ShareAlike (CC BY-SA); uso personal y comercial.
-  * Atribución requerida: *BoldPixels Font by Yūki (@YukiPixels)*.
-* **Música:** [Yet Another Free Music Pack](https://clement-panchout.itch.io/yet-another-free-music-pack) por Clément Panchout.
-  * Licencia CC BY 4.0; uso comercial permitido y sin reclamos/strikes en YouTube.
-  * Atribución requerida: *"Music by Clement Panchout – www.clementpanchout.com"*.
+## Credits and Licenses
+* **Character Sprites:** [Character Templates Pack](https://erisesra.itch.io/character-templates-pack) by Erisesra. * Commercial and non-commercial use permitted; credit optional.
+* **Vehicle sprites:** [Pixel Vehicles](https://minzinn.itch.io/pixelvehicles) by Minzinn. 
+* Creative Commons Attribution 4.0 International (CC BY 4.0) license; free to use in projects.
+* **Font:** [BoldPixels](https://yukipixels.itch.io/boldpixels) by Yūki (`@YukiPixels`). 
+* Creative Commons Attribution-ShareAlike (CC BY-SA) license; for personal and commercial use. 
+* Attribution required: *BoldPixels Font by Yūki (@YukiPixels)*.
+* **Music:** [Yet Another Free Music Pack](https://clement-panchout.itch.io/yet-another-free-music-pack) by Clément Panchout. 
+* CC BY 4.0 license; commercial use permitted, with no claims/strikes on YouTube. 
+* Attribution required: *"Music by Clement Panchout – www.clementpanchout.com"*.
+
+
+*This readme was translated using Google Translate.*
