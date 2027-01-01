@@ -12,6 +12,12 @@ I wanted to make a game, but I couldn't think of an interesting theme. Then, I r
 * **Pause:** `Esc`
 
 ## How to play
+**You need to have your screen maximized; make sure the traffic light is visible.**
+If you die, it’s likely for one of these two reasons:
+1. The traffic light is red.
+2. You’ve been hit by another vehicle.
+
+It’s not that you’re dying for no reason—it’s the traffic light.
 Cross the street without getting hit by cars and without the traffic light being red.
 
 ## AI Usage Statement
